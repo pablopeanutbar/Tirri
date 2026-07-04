@@ -1,5 +1,5 @@
-import StepCard from "../StepCard/StepCard";
-import { steps } from "../../data/howItWorks";
+import StepCard from "../../ui/StepCard/StepCard";
+import { steps } from "../../../data/howItWorks";
 function HowItWorks() {
     return (
             <section className="px-8 py-20">

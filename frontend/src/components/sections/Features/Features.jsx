@@ -1,4 +1,4 @@
-import { features } from "../../data/feature";
+import { features } from "../../../data/feature";
 function Features() {
   return (
     <section

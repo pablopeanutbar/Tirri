@@ -1,3 +1,4 @@
+import Button from "../../ui/Buttons/Button";
 function Hero() {
   return (
     <section className="px-8 py-20">
@@ -18,13 +19,20 @@ function Hero() {
 
           <div className="mt-10 flex justify-center gap-4">
 
-            <button className="rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700 transition">
-              Get Started
-            </button>
+            <Button size="lg">
 
-            <button className="rounded-lg border border-gray-300 px-6 py-3 hover:bg-gray-100 transition">
+              Get Started
+
+            </Button>
+
+            <Button
+              variant="outline"
+              size="lg"
+              >
+
               Learn More
-            </button>
+
+            </Button>
 
           </div>
 
