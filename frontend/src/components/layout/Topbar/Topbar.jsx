@@ -4,8 +4,21 @@ import {
   FiMenu,
   FiSearch,
 } from "react-icons/fi";
-import Input from "../../ui/Input/Input";   
+import Input from "../../ui/Input/Input";
+import { useAuth } from "../../../hooks";
+
 function Topbar() {
+  const { user } = useAuth();
+
+  const initials = user?.name
+    ? user.name
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2)
+    : "TP";
+
   return (
     <header className="sticky top-0 z-40 flex h-20 items-center justify-between border-b bg-white px-8">
 
@@ -43,17 +56,17 @@ function Topbar() {
         <button className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-gray-100">
 
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-semibold text-white">
-            KS
+            {initials}
           </div>
 
           <div className="hidden text-left md:block">
 
             <h3 className="text-sm font-semibold">
-              Kartikeya
+              {user?.name || "Guest"}
             </h3>
 
             <p className="text-xs text-gray-500">
-              HR Manager
+              {user?.designation || "User"}
             </p>
 
           </div>

@@ -1,25 +1,48 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import Input from "../../components/ui/Input";
+import { useAuth } from "../../hooks";
+
 function Login() {
   const [email, setEmail] = useState("");
-
-  const handleSubmit = (e) => {
-        e.preventDefault();
-
-        if (!email || !password) {
-            alert("Please fill in all fields.");
-            return;
-        }
-
-        console.log({
-            email,
-            password,
-        });
-    };
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError("");
+
+    if (!email || !password) {
+      setError("Please fill in all fields.");
+      return;
+    }
+
+    const res = login(email, password);
+    if (res.success) {
+      if (res.user.role === "hr") {
+        navigate("/hr/dashboard");
+      } else {
+        navigate("/employee/dashboard");
+      }
+    } else {
+      setError(res.message);
+    }
+  };
+
+  const fillCredentials = (role) => {
+    if (role === "hr") {
+      setEmail("hr@taskpilot.com");
+      setPassword("password123");
+    } else {
+      setEmail("employee@taskpilot.com");
+      setPassword("password123");
+    }
+  };
+
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
 
@@ -52,7 +75,7 @@ function Login() {
 
       {/* Right Side */}
 
-      <div className="flex items-center justify-center bg-gray-50">
+      <div className="flex items-center justify-center bg-gray-50 px-4">
 
         <div className="w-full max-w-md rounded-2xl bg-white p-10 shadow-lg">
 
@@ -64,7 +87,13 @@ function Login() {
             Welcome back to TaskPilot
           </p>
 
-          <form  onSubmit={handleSubmit} className="mt-8 space-y-6">
+          {error && (
+            <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600 border border-red-200">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="mt-6 space-y-6">
 
             <div>
 
@@ -78,7 +107,7 @@ function Login() {
 
                 value={email}
 
-                onChange={(e)=>setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
 
               />
 
@@ -87,38 +116,60 @@ function Login() {
             <div className="relative">
               <Input
 
-              label="Password"
+                label="Password"
 
-              type="password"
+                type={showPassword ? "text" : "password"}
 
-              placeholder="Enter password"
+                placeholder="Enter password"
 
-              value={password}
+                value={password}
 
-              onChange={(e)=>setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
 
               />
 
-    <button
-        type="button"
-        onClick={() => setShowPassword(!showPassword)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
-    >
-        {showPassword ? <FaEyeSlash /> : <FaEye />}
-    </button>
-</div>
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 bottom-3.5 text-gray-500 hover:text-gray-700 cursor-pointer"
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
+            </div>
 
             <button
-              className="w-full rounded-lg bg-blue-600 p-3 text-white hover:bg-blue-700"
+              type="submit"
+              className="w-full rounded-xl bg-blue-600 p-3 text-white font-medium hover:bg-blue-700 transition"
             >
               Login
             </button>
 
           </form>
 
+          {/* Quick Login Helper */}
+          <div className="mt-8 rounded-xl border border-gray-100 bg-gray-50 p-4">
+            <h4 className="text-xs font-semibold text-gray-600 uppercase tracking-wider">
+              Quick Login / Demo Credentials
+            </h4>
+            <div className="mt-3 flex gap-2">
+              <button
+                onClick={() => fillCredentials("hr")}
+                className="flex-1 rounded-lg bg-white border border-gray-200 py-1.5 px-3 text-xs font-medium text-gray-700 hover:bg-gray-50 transition cursor-pointer"
+              >
+                HR Manager
+              </button>
+              <button
+                onClick={() => fillCredentials("employee")}
+                className="flex-1 rounded-lg bg-white border border-gray-200 py-1.5 px-3 text-xs font-medium text-gray-700 hover:bg-gray-50 transition cursor-pointer"
+              >
+                Employee
+              </button>
+            </div>
+          </div>
+
           <Link
             to="/"
-            className="mt-6 block text-center text-blue-600"
+            className="mt-6 block text-center text-blue-600 text-sm font-medium hover:underline"
           >
             ← Back to Home
           </Link>

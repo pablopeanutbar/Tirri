@@ -1,9 +1,11 @@
 import { NavLink } from "react-router-dom";
 import { navigation } from "../../../data/navigation";
+import { useAuth } from "../../../hooks";
 
 function Sidebar({ role = "hr" }) {
   const menuItems = navigation[role];
   const commonItems = navigation.common;
+  const { logout } = useAuth();
 
   return (
     <aside className="flex h-screen w-72 flex-col border-r bg-white">
@@ -77,6 +79,11 @@ function Sidebar({ role = "hr" }) {
             <NavLink
               key={item.path}
               to={item.path}
+              onClick={() => {
+                if (item.label === "Logout") {
+                  logout();
+                }
+              }}
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-red-500 transition hover:bg-red-50"
             >
               <Icon size={20} />
