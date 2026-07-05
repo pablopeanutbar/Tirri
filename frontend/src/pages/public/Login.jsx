@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-
+import Input from "../../components/ui/Input";
 function Login() {
   const [email, setEmail] = useState("");
 
@@ -68,28 +68,36 @@ function Login() {
 
             <div>
 
-              <label>Email</label>
+              <Input
 
-              <input
+                label="Email"
+
                 type="email"
+
                 placeholder="Enter your email"
+
                 value={email}
-                onChange={(e) =>
-                  setEmail(e.target.value)
-                }
-                className="mt-2 w-full rounded-lg border p-3"
+
+                onChange={(e)=>setEmail(e.target.value)}
+
               />
 
             </div>
 
             <div className="relative">
-    <input
-        type={showPassword ? "text" : "password"}
-        placeholder="Enter password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        className="w-full rounded-lg border p-3 pr-12"
-    />
+              <Input
+
+              label="Password"
+
+              type="password"
+
+              placeholder="Enter password"
+
+              value={password}
+
+              onChange={(e)=>setPassword(e.target.value)}
+
+              />
 
     <button
         type="button"

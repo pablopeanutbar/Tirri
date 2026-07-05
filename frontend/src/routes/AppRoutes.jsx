@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Landing from "../pages/Landing";
-import Login from "../pages/Login";
-import Dashboard from "../pages/Dashboard";
+import Landing from "../pages/public/Landing";
+import Login from "../pages/public/Login";
+import Dashboard from "../pages/hr/Dashboard";
 
 function AppRoutes() {
   return (
