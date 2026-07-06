@@ -1,8 +1,39 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleAnchorClick = (e, targetId) => {
+    e.preventDefault();
+    const element = document.querySelector(targetId);
+    if (element && window.lenis) {
+      window.lenis.scrollTo(element);
+    } else if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <nav className="flex items-center justify-between px-8 py-4">
+    <nav
+      className={`sticky top-0 z-50 flex items-center justify-between px-8 py-4 transition-all duration-300 ${
+        isScrolled
+          ? "bg-white/80 backdrop-blur-md border-b border-slate-100 shadow-sm"
+          : "bg-white border-b border-transparent"
+      }`}
+    >
 
       <Link
         to="/"
@@ -12,14 +43,28 @@ function Navbar() {
         <span>tiRRi</span>
       </Link>
 
-      <div className="flex gap-8">
-
-        <a href="#features">Features</a>
-
-        <a href="#about">About</a>
-
-        <a href="#contact">Contact</a>
-
+      <div className="flex gap-8 text-sm font-medium text-slate-600">
+        <a 
+          href="#features" 
+          onClick={(e) => handleAnchorClick(e, "#features")}
+          className="hover:text-blue-600 transition"
+        >
+          Features
+        </a>
+        <a 
+          href="#about" 
+          onClick={(e) => handleAnchorClick(e, "#about")}
+          className="hover:text-blue-600 transition"
+        >
+          About
+        </a>
+        <a 
+          href="#contact" 
+          onClick={(e) => handleAnchorClick(e, "#contact")}
+          className="hover:text-blue-600 transition"
+        >
+          Contact
+        </a>
       </div>
 
       <div className="flex items-center gap-3">

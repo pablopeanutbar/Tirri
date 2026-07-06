@@ -1,16 +1,16 @@
 function StepCard({ number, title, description }) {
   return (
-    <div className="rounded-2xl bg-white p-8 shadow-md">
+    <div className="rounded-2xl border border-slate-100 bg-white p-8 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col items-start">
 
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-xl font-bold text-white">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 font-bold text-white text-lg shadow-sm shadow-blue-500/10">
         {number}
       </div>
 
-      <h3 className="mt-6 text-2xl font-semibold">
+      <h3 className="mt-6 text-xl font-bold text-slate-800">
         {title}
       </h3>
 
-      <p className="mt-4 text-gray-600">
+      <p className="mt-3 text-slate-500 text-sm leading-relaxed">
         {description}
       </p>
 
