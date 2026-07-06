@@ -4,14 +4,14 @@ export const AuthContext = createContext(null);
 
 const MOCK_USERS = [
   {
-    email: "hr@taskpilot.com",
+    email: "hr@tirri.com",
     password: "password123",
     name: "Kartikeya",
     role: "hr",
     designation: "HR Manager",
   },
   {
-    email: "employee@taskpilot.com",
+    email: "employee@tirri.com",
     password: "password123",
     name: "John Doe",
     role: "employee",
@@ -39,12 +39,12 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("taskpilot_user");
+    const storedUser = localStorage.getItem("tirri_user");
     if (storedUser) {
       try {
         setUser(JSON.parse(storedUser));
       } catch (e) {
-        localStorage.removeItem("taskpilot_user");
+        localStorage.removeItem("tirri_user");
       }
     }
     setLoading(false);
@@ -63,7 +63,7 @@ export function AuthProvider({ children }) {
         designation: foundUser.designation,
       };
       setUser(userSession);
-      localStorage.setItem("taskpilot_user", JSON.stringify(userSession));
+      localStorage.setItem("tirri_user", JSON.stringify(userSession));
       return { success: true, user: userSession };
     }
 
@@ -111,7 +111,7 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("taskpilot_user");
+    localStorage.removeItem("tirri_user");
   };
 
   return (

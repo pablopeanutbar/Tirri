@@ -10,7 +10,7 @@ function CTA() {
         </h2>
 
         <p className="mt-4 text-lg text-blue-100">
-          Start managing projects and employees with TaskPilot today.
+          Start managing projects and employees with tiRRi today.
         </p>
 
         <Link

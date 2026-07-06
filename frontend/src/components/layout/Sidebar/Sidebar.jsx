@@ -12,12 +12,15 @@ function Sidebar({ role = "hr" }) {
 
       {/* Logo */}
 
-      <div className="border-b p-6">
-        <h1 className="text-2xl font-bold text-blue-600">
-          TaskPilot
-        </h1>
+      <div className="border-b p-6 flex flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <img src="/tirri.png" alt="tiRRi Logo" className="h-8 w-auto object-contain bg-slate-50 border border-slate-100 rounded-lg p-0.5" />
+          <h1 className="text-2xl font-extrabold text-blue-600 tracking-wider">
+            tiRRi
+          </h1>
+        </div>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
           Project Management
         </p>
       </div>
