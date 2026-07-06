@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import Button from "../../ui/Buttons/Button";
+
 function Hero() {
   return (
     <section className="px-8 py-20">
@@ -19,20 +21,20 @@ function Hero() {
 
           <div className="mt-10 flex justify-center gap-4">
 
-            <Button size="lg">
+            <Link to="/signup">
+              <Button size="lg">
+                Get Started
+              </Button>
+            </Link>
 
-              Get Started
-
-            </Button>
-
-            <Button
-              variant="outline"
-              size="lg"
+            <a href="#features">
+              <Button
+                variant="outline"
+                size="lg"
               >
-
-              Learn More
-
-            </Button>
+                Learn More
+              </Button>
+            </a>
 
           </div>
 

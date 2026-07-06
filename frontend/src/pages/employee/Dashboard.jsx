@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 function EmployeeDashboard() {
   const { user } = useAuth();
-  const { employees, tasks, projects } = useData();
+  const { employees, tasks, projects, updateProject, updateTask } = useData();
 
   // Find the current employee ID matching the logged in user's email
   const currentEmployee = employees.find(
@@ -109,9 +109,17 @@ function EmployeeDashboard() {
                   return (
                     <div key={proj.id} className="py-4 first:pt-0 last:pb-0 space-y-2">
                       <div className="flex items-center justify-between text-sm">
-                        <div>
+                        <div className="flex items-center gap-2">
                           <span className="font-semibold text-slate-800">{proj.name}</span>
-                          <span className="ml-2 text-xs text-slate-400">({proj.status})</span>
+                          <select
+                            value={proj.status}
+                            onChange={(e) => updateProject(proj.id, { status: e.target.value })}
+                            className="text-xs font-semibold text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-2 py-0.5 outline-none cursor-pointer focus:border-blue-500 transition"
+                          >
+                            <option value="Planning">Planning</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                          </select>
                         </div>
                         <span className="font-bold text-slate-700">{progress}%</span>
                       </div>
@@ -142,15 +150,26 @@ function EmployeeDashboard() {
                   .slice(0, 4)
                   .map((t) => (
                     <div key={t.id} className="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50/50 hover:bg-slate-50 transition border border-slate-100/50">
-                      <div className="space-y-0.5">
+                      <div className="space-y-0.5 flex-1 min-w-0">
                         <div className="text-xs font-semibold text-slate-800 line-clamp-1">{t.title}</div>
                         <div className="text-[10px] text-slate-400 font-medium">Due: {t.deadline}</div>
                       </div>
-                      <span className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
-                        t.priority === "High" ? "bg-rose-50 text-rose-700 border border-rose-100" : t.priority === "Medium" ? "bg-amber-50 text-amber-700 border border-amber-100" : "bg-blue-50 text-blue-700 border border-blue-100"
-                      }`}>
-                        {t.priority}
-                      </span>
+                      <div className="flex flex-col items-end gap-1 shrink-0">
+                        <span className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
+                          t.priority === "High" ? "bg-rose-50 text-rose-700 border border-rose-100" : t.priority === "Medium" ? "bg-amber-50 text-amber-700 border border-amber-100" : "bg-blue-50 text-blue-700 border border-blue-100"
+                        }`}>
+                          {t.priority}
+                        </span>
+                        <select
+                          value={t.status}
+                          onChange={(e) => updateTask(t.id, { status: e.target.value })}
+                          className="text-[10px] font-semibold text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-2 py-0.5 outline-none cursor-pointer focus:border-blue-500 transition"
+                        >
+                          <option value="Pending">Pending</option>
+                          <option value="In Progress">In Progress</option>
+                          <option value="Completed">Completed</option>
+                        </select>
+                      </div>
                     </div>
                   ))
               )}

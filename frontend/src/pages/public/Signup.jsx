@@ -1,18 +1,22 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaCopy, FaCheck } from "react-icons/fa";
 import Input from "../../components/ui/Input";
 import { useAuth } from "../../hooks";
 
 function Signup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [designation, setDesignation] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  const [companyId, setCompanyId] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState("");
+  const [successModal, setSuccessModal] = useState(false);
+  const [createdCompanyId, setCreatedCompanyId] = useState("");
+  const [copied, setCopied] = useState(false);
   const { signup } = useAuth();
   const navigate = useNavigate();
 
@@ -20,8 +24,18 @@ function Signup() {
     e.preventDefault();
     setError("");
 
-    if (!name || !email || !designation || !password || !confirmPassword) {
+    if (!name || !email || !companyName || !companyId || !password || !confirmPassword) {
       setError("Please fill in all fields.");
+      return;
+    }
+
+    if (companyId.length < 3) {
+      setError("Company ID must be at least 3 characters.");
+      return;
+    }
+
+    if (/\s/.test(companyId)) {
+      setError("Company ID cannot contain spaces.");
       return;
     }
 
@@ -35,12 +49,24 @@ function Signup() {
       return;
     }
 
-    const res = signup(name, email, designation, password);
+    const res = signup(name, email, companyName, companyId, password);
     if (res.success) {
-      navigate("/employee/dashboard");
+      setCreatedCompanyId(res.companyId);
+      setSuccessModal(true);
     } else {
       setError(res.message);
     }
+  };
+
+  const handleCopyCompanyId = () => {
+    navigator.clipboard.writeText(createdCompanyId);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleContinue = () => {
+    setSuccessModal(false);
+    navigate("/hr/dashboard");
   };
 
   return (
@@ -51,23 +77,23 @@ function Signup() {
       <div className="hidden bg-blue-600 p-16 text-white lg:flex lg:flex-col lg:justify-center">
 
         <h1 className="text-5xl font-bold">
-          Get Started
+          Build Your Team
         </h1>
 
         <p className="mt-6 text-xl text-blue-100">
-          Join TaskPilot and start managing
-          your tasks efficiently.
+          Create your company workspace and
+          start managing your team effortlessly.
         </p>
 
         <div className="mt-12 space-y-6">
 
-          <div>🚀 Smart Project Management</div>
+          <div>🏢 Create Your Company Workspace</div>
 
-          <div>👥 Team Collaboration</div>
+          <div>👥 Add & Manage Employees</div>
 
-          <div>✅ Task Tracking</div>
+          <div>🚀 Assign Projects & Tasks</div>
 
-          <div>📊 Progress Analytics</div>
+          <div>📊 Track Team Progress</div>
 
         </div>
 
@@ -80,11 +106,11 @@ function Signup() {
         <div className="w-full max-w-md rounded-2xl bg-white p-10 shadow-lg">
 
           <h2 className="text-3xl font-bold">
-            Sign Up
+            Create a Workspace
           </h2>
 
           <p className="mt-2 text-gray-500">
-            Create your TaskPilot account
+            Set up your company workspace on tiRRi
           </p>
 
           {error && (
@@ -93,11 +119,11 @@ function Signup() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
 
             <div>
               <Input
-                label="Full Name"
+                label="HR Name"
                 type="text"
                 placeholder="Enter your full name"
                 value={name}
@@ -117,12 +143,25 @@ function Signup() {
 
             <div>
               <Input
-                label="Designation"
+                label="Company Name"
                 type="text"
-                placeholder="e.g. Software Engineer"
-                value={designation}
-                onChange={(e) => setDesignation(e.target.value)}
+                placeholder="e.g. Acme Technologies"
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
               />
+            </div>
+
+            <div>
+              <Input
+                label="Company ID"
+                type="text"
+                placeholder="e.g. ACME (unique identifier)"
+                value={companyId}
+                onChange={(e) => setCompanyId(e.target.value.toUpperCase())}
+              />
+              <p className="mt-1 text-xs text-gray-400">
+                This ID will be used by employees to log in. Choose something memorable.
+              </p>
             </div>
 
             <div className="relative">
@@ -165,7 +204,7 @@ function Signup() {
               type="submit"
               className="w-full rounded-xl bg-blue-600 p-3 text-white font-medium hover:bg-blue-700 transition"
             >
-              Create Account
+              Create Workspace
             </button>
 
           </form>
@@ -190,6 +229,52 @@ function Signup() {
         </div>
 
       </div>
+
+      {/* Success Modal — Show Company ID */}
+      {successModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl border border-slate-100 text-center">
+
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50">
+              <span className="text-3xl">✅</span>
+            </div>
+
+            <h3 className="mt-4 text-xl font-bold text-slate-900">
+              Workspace Created!
+            </h3>
+
+            <p className="mt-2 text-sm text-slate-500">
+              Your company workspace has been set up. Share the Company ID below with your employees so they can log in.
+            </p>
+
+            <div className="mt-6 rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                Company ID
+              </p>
+              <div className="mt-2 flex items-center justify-center gap-2">
+                <span className="text-2xl font-bold text-blue-600 tracking-wider">
+                  {createdCompanyId}
+                </span>
+                <button
+                  onClick={handleCopyCompanyId}
+                  className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
+                  title="Copy Company ID"
+                >
+                  {copied ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              onClick={handleContinue}
+              className="mt-6 w-full rounded-xl bg-blue-600 p-3 text-white font-medium hover:bg-blue-700 transition cursor-pointer"
+            >
+              Go to Dashboard →
+            </button>
+
+          </div>
+        </div>
+      )}
 
     </div>
   );

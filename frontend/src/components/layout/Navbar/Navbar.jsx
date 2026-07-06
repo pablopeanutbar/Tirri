@@ -22,12 +22,20 @@ function Navbar() {
 
       </div>
 
-      <Link
-        to="/login"
-        className="rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700"
-      >
-        Login
-      </Link>
+      <div className="flex items-center gap-3">
+        <Link
+          to="/signup"
+          className="rounded-lg border border-blue-600 px-4 py-2 text-blue-600 hover:bg-blue-50 font-medium transition"
+        >
+          Create Workspace
+        </Link>
+        <Link
+          to="/login"
+          className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 font-medium transition"
+        >
+          Login as Employee
+        </Link>
+      </div>
 
     </nav>
   );

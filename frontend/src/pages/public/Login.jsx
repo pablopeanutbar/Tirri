@@ -7,6 +7,7 @@ import { useAuth } from "../../hooks";
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [companyId, setCompanyId] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const { login } = useAuth();
@@ -16,12 +17,12 @@ function Login() {
     e.preventDefault();
     setError("");
 
-    if (!email || !password) {
+    if (!email || !password || !companyId) {
       setError("Please fill in all fields.");
       return;
     }
 
-    const res = login(email, password);
+    const res = login(email, password, companyId);
     if (res.success) {
       if (res.user.role === "hr") {
         navigate("/hr/dashboard");
@@ -37,9 +38,11 @@ function Login() {
     if (role === "hr") {
       setEmail("hr@tirri.com");
       setPassword("password123");
+      setCompanyId("TIRRI");
     } else {
       setEmail("employee@tirri.com");
       setPassword("password123");
+      setCompanyId("TIRRI");
     }
   };
 
@@ -84,7 +87,7 @@ function Login() {
           </h2>
 
           <p className="mt-2 text-gray-500">
-            Welcome back to tiRRi
+            Enter the credentials provided by your company
           </p>
 
           {error && (
@@ -93,39 +96,25 @@ function Login() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-6">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-5">
 
             <div>
-
               <Input
-
                 label="Email"
-
                 type="email"
-
                 placeholder="Enter your email"
-
                 value={email}
-
                 onChange={(e) => setEmail(e.target.value)}
-
               />
-
             </div>
 
             <div className="relative">
               <Input
-
                 label="Password"
-
                 type={showPassword ? "text" : "password"}
-
                 placeholder="Enter password"
-
                 value={password}
-
                 onChange={(e) => setPassword(e.target.value)}
-
               />
 
               <button
@@ -135,6 +124,16 @@ function Login() {
               >
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
+            </div>
+
+            <div>
+              <Input
+                label="Company ID"
+                type="text"
+                placeholder="Enter your company ID"
+                value={companyId}
+                onChange={(e) => setCompanyId(e.target.value.toUpperCase())}
+              />
             </div>
 
             <button
@@ -168,12 +167,12 @@ function Login() {
           </div>
 
           <p className="mt-6 text-center text-sm text-gray-500">
-            Don't have an account?{" "}
+            Want to create a workspace?{" "}
             <Link
               to="/signup"
               className="text-blue-600 font-medium hover:underline"
             >
-              Sign Up
+              Register as HR
             </Link>
           </p>
 

@@ -1,52 +1,84 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect } from "react";
 import { INITIAL_EMPLOYEES, INITIAL_PROJECTS, INITIAL_TASKS } from "../data/mockData";
+import { useAuth } from "../hooks";
 
 export const DataContext = createContext(null);
 
+// Demo company ID — matches the seeded HR account in AuthContext
+const DEMO_COMPANY_ID = "TIRRI";
+
 export function DataProvider({ children }) {
+  const { user } = useAuth();
   const [employees, setEmployees] = useState([]);
   const [projects, setProjects] = useState([]);
   const [tasks, setTasks] = useState([]);
 
-  // Load from localStorage or set initials
+  const companyId = user?.companyId || "";
+
+  // Load company-scoped data from localStorage
   useEffect(() => {
-    const storedEmployees = localStorage.getItem("tp_employees");
-    const storedProjects = localStorage.getItem("tp_projects");
-    const storedTasks = localStorage.getItem("tp_tasks");
-
-    if (storedEmployees) setEmployees(JSON.parse(storedEmployees));
-    else {
-      setEmployees(INITIAL_EMPLOYEES);
-      localStorage.setItem("tp_employees", JSON.stringify(INITIAL_EMPLOYEES));
+    if (!companyId) {
+      setEmployees([]);
+      setProjects([]);
+      setTasks([]);
+      return;
     }
 
-    if (storedProjects) setProjects(JSON.parse(storedProjects));
-    else {
-      setProjects(INITIAL_PROJECTS);
-      localStorage.setItem("tp_projects", JSON.stringify(INITIAL_PROJECTS));
-    }
+    const empKey = `tp_employees_${companyId}`;
+    const projKey = `tp_projects_${companyId}`;
+    const taskKey = `tp_tasks_${companyId}`;
 
-    if (storedTasks) setTasks(JSON.parse(storedTasks));
-    else {
-      setTasks(INITIAL_TASKS);
-      localStorage.setItem("tp_tasks", JSON.stringify(INITIAL_TASKS));
-    }
-  }, []);
+    const storedEmployees = localStorage.getItem(empKey);
+    const storedProjects = localStorage.getItem(projKey);
+    const storedTasks = localStorage.getItem(taskKey);
 
-  // Sync utilities
+    // For the demo company, seed initial data if nothing is stored
+    if (companyId === DEMO_COMPANY_ID) {
+      if (storedEmployees) setEmployees(JSON.parse(storedEmployees));
+      else {
+        setEmployees(INITIAL_EMPLOYEES);
+        localStorage.setItem(empKey, JSON.stringify(INITIAL_EMPLOYEES));
+      }
+
+      if (storedProjects) setProjects(JSON.parse(storedProjects));
+      else {
+        setProjects(INITIAL_PROJECTS);
+        localStorage.setItem(projKey, JSON.stringify(INITIAL_PROJECTS));
+      }
+
+      if (storedTasks) setTasks(JSON.parse(storedTasks));
+      else {
+        setTasks(INITIAL_TASKS);
+        localStorage.setItem(taskKey, JSON.stringify(INITIAL_TASKS));
+      }
+    } else {
+      // Non-demo companies start with empty data or load existing
+      setEmployees(storedEmployees ? JSON.parse(storedEmployees) : []);
+      setProjects(storedProjects ? JSON.parse(storedProjects) : []);
+      setTasks(storedTasks ? JSON.parse(storedTasks) : []);
+    }
+  }, [companyId]);
+
+  // Sync utilities — scoped to current company
   const saveEmployees = (data) => {
     setEmployees(data);
-    localStorage.setItem("tp_employees", JSON.stringify(data));
+    if (companyId) {
+      localStorage.setItem(`tp_employees_${companyId}`, JSON.stringify(data));
+    }
   };
 
   const saveProjects = (data) => {
     setProjects(data);
-    localStorage.setItem("tp_projects", JSON.stringify(data));
+    if (companyId) {
+      localStorage.setItem(`tp_projects_${companyId}`, JSON.stringify(data));
+    }
   };
 
   const saveTasks = (data) => {
     setTasks(data);
-    localStorage.setItem("tp_tasks", JSON.stringify(data));
+    if (companyId) {
+      localStorage.setItem(`tp_tasks_${companyId}`, JSON.stringify(data));
+    }
   };
 
   // Employees CRUD
@@ -56,6 +88,7 @@ export function DataProvider({ children }) {
       id: `emp-${Date.now()}`,
       role: "employee",
       status: "Active",
+      companyId,
     };
     saveEmployees([...employees, newEmp]);
   };
@@ -89,6 +122,7 @@ export function DataProvider({ children }) {
       id: `proj-${Date.now()}`,
       status: project.status || "Planning",
       assignedEmployees: project.assignedEmployees || [],
+      companyId,
     };
     saveProjects([...projects, newProj]);
   };
@@ -112,6 +146,7 @@ export function DataProvider({ children }) {
       ...task,
       id: `task-${Date.now()}`,
       status: task.status || "Pending",
+      companyId,
     };
     saveTasks([...tasks, newTask]);
   };
@@ -148,5 +183,3 @@ export function DataProvider({ children }) {
     </DataContext.Provider>
   );
 }
-
-

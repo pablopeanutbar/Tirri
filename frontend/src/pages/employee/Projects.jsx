@@ -4,7 +4,7 @@ import ProjectCard from "../../components/ui/ProjectCard";
 
 function EmployeeProjects() {
   const { user } = useAuth();
-  const { employees, projects, tasks } = useData();
+  const { employees, projects, tasks, updateProject } = useData();
 
   // Current employee ID
   const currentEmployee = employees.find(
@@ -14,6 +14,10 @@ function EmployeeProjects() {
 
   // Projects assigned to this employee
   const myProjects = projects.filter((p) => p.assignedEmployees.includes(empId));
+
+  const handleStatusChange = (projectId, newStatus) => {
+    updateProject(projectId, { status: newStatus });
+  };
 
   return (
     <DashboardLayout>
@@ -55,6 +59,7 @@ function EmployeeProjects() {
                   assignedMembers={coworkers}
                   progress={progress}
                   coworkerText={coworkerText}
+                  onStatusChange={handleStatusChange}
                 />
               );
             })

@@ -7,6 +7,7 @@ export const INITIAL_EMPLOYEES = [
     designation: "Software Engineer",
     department: "Engineering",
     status: "Active",
+    companyId: "TIRRI",
   },
   {
     id: "emp-2",
@@ -16,6 +17,7 @@ export const INITIAL_EMPLOYEES = [
     designation: "UX Designer",
     department: "Design",
     status: "Active",
+    companyId: "TIRRI",
   },
   {
     id: "emp-3",
@@ -25,6 +27,7 @@ export const INITIAL_EMPLOYEES = [
     designation: "QA Engineer",
     department: "Quality Assurance",
     status: "Active",
+    companyId: "TIRRI",
   },
 ];
 
@@ -37,6 +40,7 @@ export const INITIAL_PROJECTS = [
     deadline: "2026-08-30",
     budget: "15000",
     assignedEmployees: ["emp-1", "emp-2"],
+    companyId: "TIRRI",
   },
   {
     id: "proj-2",
@@ -46,6 +50,7 @@ export const INITIAL_PROJECTS = [
     deadline: "2026-10-15",
     budget: "30000",
     assignedEmployees: ["emp-1", "emp-3"],
+    companyId: "TIRRI",
   },
 ];
 
@@ -59,6 +64,7 @@ export const INITIAL_TASKS = [
     deadline: "2026-07-15",
     status: "Completed",
     priority: "High",
+    companyId: "TIRRI",
   },
   {
     id: "task-2",
@@ -69,6 +75,7 @@ export const INITIAL_TASKS = [
     deadline: "2026-07-20",
     status: "In Progress",
     priority: "Medium",
+    companyId: "TIRRI",
   },
   {
     id: "task-3",
@@ -79,5 +86,7 @@ export const INITIAL_TASKS = [
     deadline: "2026-08-01",
     status: "Pending",
     priority: "High",
+    companyId: "TIRRI",
   },
 ];
+

@@ -1,15 +1,22 @@
 import { useState } from "react";
 import DashboardLayout from "../../layouts/DashboardLayout";
-import { useData } from "../../hooks";
+import { useData, useAuth } from "../../hooks";
 import { FiPlus, FiSearch, FiEdit2, FiTrash2, FiX } from "react-icons/fi";
+import { FaCopy, FaCheck } from "react-icons/fa";
 import Button from "../../components/ui/Buttons/Button";
 import Input from "../../components/ui/Input/Input";
 
 function HREmployees() {
   const { employees, addEmployee, updateEmployee, deleteEmployee } = useData();
+  const { registerEmployee, user } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingEmployee, setEditingEmployee] = useState(null);
+
+  // Credentials modal state
+  const [showCredentials, setShowCredentials] = useState(false);
+  const [newCredentials, setNewCredentials] = useState(null);
+  const [copiedField, setCopiedField] = useState("");
 
   // Form states
   const [name, setName] = useState("");
@@ -63,6 +70,7 @@ function HREmployees() {
         department,
         status,
       });
+      handleCloseModal();
     } else {
       // Check if email already exists
       const emailExists = employees.some(
@@ -73,15 +81,43 @@ function HREmployees() {
         return;
       }
 
+      // Register employee credentials (generates password)
+      const credResult = registerEmployee(email, user.companyId);
+      if (!credResult.success) {
+        setFormError(credResult.message);
+        return;
+      }
+
+      // Add employee to data context
       addEmployee({
         name,
         email,
         designation,
         department,
       });
-    }
 
-    handleCloseModal();
+      // Show credentials modal
+      setNewCredentials({
+        name,
+        email,
+        password: credResult.password,
+        companyId: user.companyId,
+      });
+
+      handleCloseModal();
+      setShowCredentials(true);
+    }
+  };
+
+  const handleCopy = (text, field) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(""), 2000);
+  };
+
+  const handleCloseCredentials = () => {
+    setShowCredentials(false);
+    setNewCredentials(null);
   };
 
   const handleDelete = (id, empName) => {
@@ -221,7 +257,7 @@ function HREmployees() {
         </div>
       </div>
 
-      {/* Modal Dialog */}
+      {/* Add/Edit Employee Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 animate-fade-in">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-slate-100">
@@ -321,6 +357,84 @@ function HREmployees() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Employee Credentials Modal */}
+      {showCredentials && newCredentials && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl border border-slate-100">
+
+            <div className="text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50">
+                <span className="text-2xl">🔑</span>
+              </div>
+              <h3 className="mt-4 text-xl font-bold text-slate-900">
+                Employee Created!
+              </h3>
+              <p className="mt-2 text-sm text-slate-500">
+                Share these login credentials with <span className="font-semibold text-slate-700">{newCredentials.name}</span>
+              </p>
+            </div>
+
+            <div className="mt-6 space-y-3">
+              {/* Email */}
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Email</p>
+                <div className="mt-1 flex items-center justify-between">
+                  <span className="text-sm font-medium text-slate-800">{newCredentials.email}</span>
+                  <button
+                    onClick={() => handleCopy(newCredentials.email, "email")}
+                    className="rounded-md p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 transition cursor-pointer"
+                  >
+                    {copiedField === "email" ? <FaCheck size={12} className="text-emerald-500" /> : <FaCopy size={12} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Password */}
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Password</p>
+                <div className="mt-1 flex items-center justify-between">
+                  <span className="text-sm font-bold text-blue-600 tracking-wide font-mono">{newCredentials.password}</span>
+                  <button
+                    onClick={() => handleCopy(newCredentials.password, "password")}
+                    className="rounded-md p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 transition cursor-pointer"
+                  >
+                    {copiedField === "password" ? <FaCheck size={12} className="text-emerald-500" /> : <FaCopy size={12} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Company ID */}
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Company ID</p>
+                <div className="mt-1 flex items-center justify-between">
+                  <span className="text-sm font-bold text-blue-600 tracking-wider">{newCredentials.companyId}</span>
+                  <button
+                    onClick={() => handleCopy(newCredentials.companyId, "companyId")}
+                    className="rounded-md p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 transition cursor-pointer"
+                  >
+                    {copiedField === "companyId" ? <FaCheck size={12} className="text-emerald-500" /> : <FaCopy size={12} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 rounded-lg bg-amber-50 border border-amber-100 p-3">
+              <p className="text-xs text-amber-700">
+                ⚠️ Save these credentials now. The password cannot be recovered later.
+              </p>
+            </div>
+
+            <button
+              onClick={handleCloseCredentials}
+              className="mt-6 w-full rounded-xl bg-blue-600 p-3 text-white font-medium hover:bg-blue-700 transition cursor-pointer"
+            >
+              Done
+            </button>
+
           </div>
         </div>
       )}

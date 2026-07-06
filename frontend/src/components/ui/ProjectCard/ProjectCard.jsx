@@ -9,14 +9,27 @@ function ProjectCard({
   onEdit = null,
   onDelete = null,
   coworkerText = "",
+  onStatusChange = null,
 }) {
   return (
     <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs hover:shadow-md transition duration-300 flex flex-col justify-between">
       <div className="space-y-4">
         {/* Title and Badge */}
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between gap-4">
           <h3 className="text-lg font-bold text-slate-900 line-clamp-1">{project.name}</h3>
-          <StatusBadge type="status" value={project.status} />
+          {onStatusChange ? (
+            <select
+              value={project.status}
+              onChange={(e) => onStatusChange(project.id, e.target.value)}
+              className="text-xs font-bold rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition cursor-pointer"
+            >
+              <option value="Planning">Planning</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          ) : (
+            <StatusBadge type="status" value={project.status} />
+          )}
         </div>
 
         {/* Description */}
