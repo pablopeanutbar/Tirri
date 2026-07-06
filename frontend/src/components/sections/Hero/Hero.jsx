@@ -51,13 +51,6 @@ function Hero() {
           initial="hidden"
           animate="visible"
         >
-          {/* Animated Tech Tagline */}
-          <motion.div
-            variants={itemVariants}
-            className="mx-auto mb-6 inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50/50 px-3.5 py-1 text-xs font-semibold text-blue-600 backdrop-blur-xs"
-          >
-            <span>✨</span> Introducing tiRRi 2.0 Workspaces
-          </motion.div>
 
           <motion.h1
             className="text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight sm:text-6xl"
