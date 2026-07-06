@@ -35,10 +35,10 @@ function Login() {
 
   const fillCredentials = (role) => {
     if (role === "hr") {
-      setEmail("hr@taskpilot.com");
+      setEmail("hr@tirri.com");
       setPassword("password123");
     } else {
-      setEmail("employee@taskpilot.com");
+      setEmail("employee@tirri.com");
       setPassword("password123");
     }
   };
@@ -84,7 +84,7 @@ function Login() {
           </h2>
 
           <p className="mt-2 text-gray-500">
-            Welcome back to TaskPilot
+            Welcome back to tiRRi
           </p>
 
           {error && (

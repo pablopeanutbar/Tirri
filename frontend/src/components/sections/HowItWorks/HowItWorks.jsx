@@ -10,7 +10,7 @@ function HowItWorks() {
 
             <h2 className="text-4xl font-bold">
 
-            How TaskPilot Works
+            How tiRRi Works
 
             </h2>
 

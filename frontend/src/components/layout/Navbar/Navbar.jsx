@@ -6,9 +6,10 @@ function Navbar() {
 
       <Link
         to="/"
-        className="text-2xl font-bold text-blue-600"
+        className="flex items-center gap-2 text-2xl font-extrabold text-blue-600 tracking-wider hover:opacity-95 transition"
       >
-        TaskPilot
+        <img src="/tirri.png" alt="tiRRi Logo" className="h-9 w-auto object-contain bg-slate-50 border border-slate-100 rounded-lg p-0.5" />
+        <span>tiRRi</span>
       </Link>
 
       <div className="flex gap-8">

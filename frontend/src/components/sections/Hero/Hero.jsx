@@ -12,7 +12,7 @@ function Hero() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-600">
-            TaskPilot helps HR manage employees, assign work,
+            tiRRi helps HR manage employees, assign work,
             track project progress, and keep every project organized
             from one simple dashboard.
           </p>

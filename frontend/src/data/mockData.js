@@ -2,7 +2,7 @@ export const INITIAL_EMPLOYEES = [
   {
     id: "emp-1",
     name: "John Doe",
-    email: "employee@taskpilot.com",
+    email: "employee@tirri.com",
     role: "employee",
     designation: "Software Engineer",
     department: "Engineering",
@@ -11,7 +11,7 @@ export const INITIAL_EMPLOYEES = [
   {
     id: "emp-2",
     name: "Jane Smith",
-    email: "jane@taskpilot.com",
+    email: "jane@tirri.com",
     role: "employee",
     designation: "UX Designer",
     department: "Design",
@@ -20,7 +20,7 @@ export const INITIAL_EMPLOYEES = [
   {
     id: "emp-3",
     name: "Bob Johnson",
-    email: "bob@taskpilot.com",
+    email: "bob@tirri.com",
     role: "employee",
     designation: "QA Engineer",
     department: "Quality Assurance",
@@ -31,8 +31,8 @@ export const INITIAL_EMPLOYEES = [
 export const INITIAL_PROJECTS = [
   {
     id: "proj-1",
-    name: "TaskPilot Redesign",
-    description: "Rebuilding the core TaskPilot UI with premium aesthetics and responsive design.",
+    name: "tiRRi Redesign",
+    description: "Rebuilding the core tiRRi UI with premium aesthetics and responsive design.",
     status: "In Progress",
     deadline: "2026-08-30",
     budget: "15000",
