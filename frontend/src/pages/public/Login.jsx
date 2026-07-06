@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FiBriefcase, FiUsers, FiCheckSquare, FiTrendingUp } from "react-icons/fi";
+import { motion } from "framer-motion";
 import Input from "../../components/ui/Input";
 import { useAuth } from "../../hooks";
 
@@ -12,6 +14,26 @@ function Login() {
   const [error, setError] = useState("");
   const { login } = useAuth();
   const navigate = useNavigate();
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, x: -20 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.5, ease: "easeOut" },
+    },
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -50,30 +72,56 @@ function Login() {
     <div className="grid min-h-screen lg:grid-cols-2">
 
       {/* Left Side */}
+      <div className="relative hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-16 text-white lg:flex lg:flex-col lg:justify-center overflow-hidden">
+        {/* Ambient background glows */}
+        <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-white/5 blur-[80px] translate-x-20 -translate-y-20"></div>
+        <div className="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-blue-500/10 blur-[100px] -translate-x-20 translate-y-20"></div>
 
-      <div className="hidden bg-blue-600 p-16 text-white lg:flex lg:flex-col lg:justify-center">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="max-w-md space-y-8"
+        >
+          <motion.div variants={itemVariants} className="space-y-4">
+            <h1 className="text-5xl font-extrabold tracking-tight leading-tight">
+              Welcome Back
+            </h1>
+            <p className="text-lg text-blue-100/90 leading-relaxed font-medium">
+              Manage projects, assign tasks, and collaborate effortlessly.
+            </p>
+          </motion.div>
 
-        <h1 className="text-5xl font-bold">
-          Welcome Back
-        </h1>
+          <motion.div variants={itemVariants} className="mt-12 space-y-6">
+            <div className="flex items-center gap-4 group">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur-md border border-white/10 group-hover:scale-110 transition duration-300">
+                <FiBriefcase size={20} />
+              </div>
+              <div className="font-semibold text-base tracking-wide text-slate-100">Smart Project Management</div>
+            </div>
 
-        <p className="mt-6 text-xl text-blue-100">
-          Manage projects, assign tasks,
-          and collaborate effortlessly.
-        </p>
+            <div className="flex items-center gap-4 group">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur-md border border-white/10 group-hover:scale-110 transition duration-300">
+                <FiUsers size={20} />
+              </div>
+              <div className="font-semibold text-base tracking-wide text-slate-100">Employee Tracking</div>
+            </div>
 
-        <div className="mt-12 space-y-6">
+            <div className="flex items-center gap-4 group">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur-md border border-white/10 group-hover:scale-110 transition duration-300">
+                <FiCheckSquare size={20} />
+              </div>
+              <div className="font-semibold text-base tracking-wide text-slate-100">Task Assignment</div>
+            </div>
 
-          <div>🚀 Smart Project Management</div>
-
-          <div>👥 Employee Tracking</div>
-
-          <div>✅ Task Assignment</div>
-
-          <div>📊 Progress Analytics</div>
-
-        </div>
-
+            <div className="flex items-center gap-4 group">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur-md border border-white/10 group-hover:scale-110 transition duration-300">
+                <FiTrendingUp size={20} />
+              </div>
+              <div className="font-semibold text-base tracking-wide text-slate-100">Progress Analytics</div>
+            </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Right Side */}

@@ -38,8 +38,7 @@ function Hero() {
 
   return (
     <section className="relative overflow-hidden px-8 py-24 lg:py-32">
-      {/* Premium Ambient Background Grid and Glow */}
-      <div className="absolute inset-0 -z-10 bg-white bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-80"></div>
+      <div className="absolute inset-0 -z-10 bg-white bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-60"></div>
       
       {/* Subtle ambient light source */}
       <div className="absolute top-[-10%] left-[50%] -translate-x-[50%] -z-10 h-[350px] w-[500px] rounded-full bg-blue-400/10 blur-[100px]"></div>

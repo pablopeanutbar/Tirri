@@ -11,7 +11,7 @@ function Input({
     <div className="space-y-2 w-full">
 
       {label && (
-        <label className="text-sm font-medium text-slate-700">
+        <label className="text-sm font-semibold text-slate-600">
           {label}
         </label>
       )}
@@ -25,9 +25,11 @@ function Input({
         <input
           {...props}
           className={clsx(
-              "w-full rounded-xl border py-3 outline-none transition text-sm",
+              "w-full rounded-xl border py-3 outline-none transition-all duration-300 ease-out text-sm",
               leftIcon ? "pl-10 pr-4" : "px-4",
-              error ? "border-red-500 focus:ring-red-100" : "border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100",
+              error 
+                ? "border-red-400 bg-red-50/10 focus:border-red-500 focus:ring-4 focus:ring-red-100" 
+                : "border-slate-200 bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-100/80 shadow-xs",
               className
           )}
         />
