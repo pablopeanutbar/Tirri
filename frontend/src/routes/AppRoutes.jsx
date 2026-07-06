@@ -4,6 +4,7 @@ import { useAuth } from "../hooks";
 // Public Pages
 import Landing from "../pages/public/Landing";
 import Login from "../pages/public/Login";
+import Signup from "../pages/public/Signup";
 
 // HR Pages
 import HRDashboard from "../pages/hr/Dashboard";
@@ -72,6 +73,14 @@ function AppRoutes() {
           element={
             <PublicRoute>
               <Login />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            <PublicRoute>
+              <Signup />
             </PublicRoute>
           }
         />

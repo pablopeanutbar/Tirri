@@ -167,9 +167,19 @@ function Login() {
             </div>
           </div>
 
+          <p className="mt-6 text-center text-sm text-gray-500">
+            Don't have an account?{" "}
+            <Link
+              to="/signup"
+              className="text-blue-600 font-medium hover:underline"
+            >
+              Sign Up
+            </Link>
+          </p>
+
           <Link
             to="/"
-            className="mt-6 block text-center text-blue-600 text-sm font-medium hover:underline"
+            className="mt-4 block text-center text-blue-600 text-sm font-medium hover:underline"
           >
             ← Back to Home
           </Link>
