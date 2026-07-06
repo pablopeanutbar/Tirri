@@ -92,10 +92,10 @@ function Signup() {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid min-h-screen lg:grid-cols-2 overflow-hidden bg-gray-50">
 
       {/* Left Side — Branded Panel */}
-      <div className="relative hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-16 text-white lg:flex lg:flex-col lg:justify-center overflow-hidden">
+      <div className="relative hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-16 text-white lg:flex lg:flex-col lg:items-center lg:justify-center overflow-hidden">
         {/* Ambient background glows */}
         <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-white/5 blur-[80px] translate-x-20 -translate-y-20"></div>
         <div className="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-blue-500/10 blur-[100px] -translate-x-20 translate-y-20"></div>
@@ -148,120 +148,107 @@ function Signup() {
       </div>
 
       {/* Right Side — Signup Form */}
-
-      <div className="flex items-center justify-center bg-gray-50 px-4 py-8">
-
-        <div className="w-full max-w-md rounded-2xl bg-white p-10 shadow-lg">
-
-          <h2 className="text-3xl font-bold">
-            Create a Workspace
-          </h2>
-
-          <p className="mt-2 text-gray-500">
-            Set up your company workspace on tiRRi
-          </p>
+      <div className="flex items-center justify-center bg-gray-50 px-4 py-4 min-h-screen">
+        <div className="w-full max-w-lg rounded-2xl bg-white p-6 md:p-7 shadow-md border border-slate-100/50">
+          <div className="text-center sm:text-left">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-800">
+              Create a Workspace
+            </h2>
+            <p className="mt-0.5 text-sm text-gray-500">
+              Set up your company workspace on tiRRi
+            </p>
+          </div>
 
           {error && (
-            <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600 border border-red-200">
+            <div className="mt-2.5 rounded-lg bg-red-50 p-2.5 text-xs text-red-600 border border-red-100">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-
-            <div>
+          <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Input
                 label="HR Name"
                 type="text"
-                placeholder="Enter your full name"
+                placeholder="Full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
-            </div>
-
-            <div>
               <Input
                 label="Email"
                 type="email"
-                placeholder="Enter your email"
+                placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
 
-            <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Input
                 label="Company Name"
                 type="text"
-                placeholder="e.g. Acme Technologies"
+                placeholder="Company name"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
               />
-            </div>
-
-            <div>
               <Input
                 label="Company ID"
                 type="text"
-                placeholder="e.g. ACME (unique identifier)"
+                placeholder="Unique ID (e.g. ACME)"
                 value={companyId}
                 onChange={(e) => setCompanyId(e.target.value.toUpperCase())}
               />
-              <p className="mt-1 text-xs text-gray-400">
-                This ID will be used by employees to log in. Choose something memorable.
-              </p>
             </div>
 
-            <div className="relative">
-              <Input
-                label="Password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Create a password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="relative">
+                <Input
+                  label="Password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 bottom-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  {showPassword ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
+                </button>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 bottom-3.5 text-gray-500 hover:text-gray-700 cursor-pointer"
-              >
-                {showPassword ? <FaEyeSlash /> : <FaEye />}
-              </button>
-            </div>
-
-            <div className="relative">
-              <Input
-                label="Confirm Password"
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder="Confirm your password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-              />
-
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 bottom-3.5 text-gray-500 hover:text-gray-700 cursor-pointer"
-              >
-                {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
-              </button>
+              <div className="relative">
+                <Input
+                  label="Confirm Password"
+                  type={showConfirmPassword ? "text" : "password"}
+                  placeholder="Confirm password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute right-3 bottom-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  {showConfirmPassword ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
+                </button>
+              </div>
             </div>
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-blue-600 p-3 text-white font-medium hover:bg-blue-700 transition"
+              className="w-full rounded-xl bg-blue-600 py-2.5 text-white font-medium hover:bg-blue-700 transition cursor-pointer text-sm mt-1"
             >
               Create Workspace
             </button>
-
           </form>
 
-          <p className="mt-6 text-center text-sm text-gray-500">
+          <p className="mt-3.5 text-center text-xs text-gray-500">
             Already have an account?{" "}
             <Link
               to="/login"
-              className="text-blue-600 font-medium hover:underline"
+              className="text-blue-600 font-semibold hover:underline"
             >
               Login
             </Link>
@@ -269,13 +256,11 @@ function Signup() {
 
           <Link
             to="/"
-            className="mt-4 block text-center text-blue-600 text-sm font-medium hover:underline"
+            className="mt-2 block text-center text-blue-600 text-xs font-semibold hover:underline"
           >
             ← Back to Home
           </Link>
-
         </div>
-
       </div>
 
       {/* Success Modal — Show Company ID */}

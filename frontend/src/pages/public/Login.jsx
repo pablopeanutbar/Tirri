@@ -72,7 +72,7 @@ function Login() {
     <div className="grid min-h-screen lg:grid-cols-2">
 
       {/* Left Side */}
-      <div className="relative hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-16 text-white lg:flex lg:flex-col lg:justify-center overflow-hidden">
+      <div className="relative hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-16 text-white lg:flex lg:flex-col lg:items-center lg:justify-center overflow-hidden">
         {/* Ambient background glows */}
         <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-white/5 blur-[80px] translate-x-20 -translate-y-20"></div>
         <div className="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-blue-500/10 blur-[100px] -translate-x-20 translate-y-20"></div>
