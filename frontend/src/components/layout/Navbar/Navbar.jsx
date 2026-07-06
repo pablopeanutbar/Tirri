@@ -31,9 +31,9 @@ function Navbar() {
         </Link>
         <Link
           to="/login"
-          className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 font-medium transition"
+          className="rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700 font-medium transition"
         >
-          Login as Employee
+          Login
         </Link>
       </div>
 

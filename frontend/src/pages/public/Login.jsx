@@ -86,8 +86,12 @@ function Login() {
             Login
           </h2>
 
-          <p className="mt-2 text-gray-500">
-            Enter the credentials provided by your company
+          <p className="mt-2 text-sm text-gray-500">
+            Sign in to your company workspace
+          </p>
+          
+          <p className="mt-1 text-xs text-slate-400">
+            HR: Use your signup credentials. Employees: Use credentials provided by your HR.
           </p>
 
           {error && (
@@ -172,7 +176,7 @@ function Login() {
               to="/signup"
               className="text-blue-600 font-medium hover:underline"
             >
-              Register as HR
+              Register your company
             </Link>
           </p>
 
