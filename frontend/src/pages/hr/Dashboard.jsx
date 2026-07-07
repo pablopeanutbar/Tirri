@@ -52,7 +52,7 @@ function HRDashboard() {
             Welcome back, {user?.name || "Manager"}
           </h1>
           <p className="text-xs text-zinc-400">
-            Real-time status updates of active developer nodes and project vectors.
+            Real-time status updates of active tasks and projects.
           </p>
         </motion.div>
 
