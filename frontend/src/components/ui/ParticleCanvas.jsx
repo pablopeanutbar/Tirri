@@ -30,7 +30,7 @@ function ParticleCanvas() {
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
       const w = window.innerWidth;
-      const h = document.documentElement.scrollHeight;
+      const h = window.innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       canvas.style.width = w + "px";
@@ -48,7 +48,7 @@ function ParticleCanvas() {
     resizeObserver.observe(document.body);
 
     const handleMouse = (e) => {
-      mouseRef.current = { x: e.pageX, y: e.pageY };
+      mouseRef.current = { x: e.clientX, y: e.clientY };
     };
     window.addEventListener("mousemove", handleMouse);
 
