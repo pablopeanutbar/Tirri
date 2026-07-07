@@ -35,18 +35,6 @@ function Login() {
     }
   };
 
-  const fillCredentials = (role) => {
-    if (role === "hr") {
-      setEmail("hr@tirri.com");
-      setPassword("password123");
-      setCompanyId("TIRRI");
-    } else {
-      setEmail("employee@tirri.com");
-      setPassword("password123");
-      setCompanyId("TIRRI");
-    }
-  };
-
   return (
     <MainLayout>
       <div className="flex min-h-[80vh] items-center justify-center px-6 py-16">
@@ -158,70 +146,6 @@ function Login() {
               Login
             </button>
           </form>
-
-          {/* Quick Demo Helper */}
-          <div
-            className="mt-8 p-4 border"
-            style={{
-              background: "rgba(10, 10, 12, 0.3)",
-              borderColor: "rgba(255, 255, 255, 0.04)",
-              borderRadius: "12px",
-              backdropFilter: "blur(8px)",
-              WebkitBackdropFilter: "blur(8px)",
-            }}
-          >
-            <h4 className="font-mono-label text-center mb-3" style={{ color: "#71717A", fontSize: "10px" }}>
-              DEVELOPER DEMO CREDENTIALS
-            </h4>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => fillCredentials("hr")}
-                className="flex-1 py-1.5 px-3 text-xs font-semibold tracking-tight transition-all duration-200 cursor-pointer"
-                style={{
-                  color: "#A1A1AA",
-                  background: "transparent",
-                  border: "1px solid #27272A",
-                  borderRadius: "8px",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "#FFFFFF";
-                  e.currentTarget.style.borderColor = "#3f3f46";
-                  e.currentTarget.style.background = "#18181B";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "#A1A1AA";
-                  e.currentTarget.style.borderColor = "#27272A";
-                  e.currentTarget.style.background = "transparent";
-                }}
-              >
-                HR Lead
-              </button>
-              <button
-                type="button"
-                onClick={() => fillCredentials("employee")}
-                className="flex-1 py-1.5 px-3 text-xs font-semibold tracking-tight transition-all duration-200 cursor-pointer"
-                style={{
-                  color: "#A1A1AA",
-                  background: "transparent",
-                  border: "1px solid #27272A",
-                  borderRadius: "8px",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "#FFFFFF";
-                  e.currentTarget.style.borderColor = "#3f3f46";
-                  e.currentTarget.style.background = "#18181B";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "#A1A1AA";
-                  e.currentTarget.style.borderColor = "#27272A";
-                  e.currentTarget.style.background = "transparent";
-                }}
-              >
-                Engineer
-              </button>
-            </div>
-          </div>
 
           {/* Links */}
           <div className="mt-8 space-y-3 text-center text-xs">
