@@ -133,7 +133,7 @@ function HRProfile() {
             </div>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
     </DashboardLayout>
   );
 }
