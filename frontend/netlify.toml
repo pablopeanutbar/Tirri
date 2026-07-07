@@ -1,0 +1,12 @@
+[build]
+  # The directory containing the built frontend assets
+  publish = "dist"
+
+  # The build command to compile the React/Vite app
+  command = "npm run build"
+
+# Redirect all requests to index.html for Single Page Application (SPA) routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

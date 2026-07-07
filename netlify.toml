@@ -1,0 +1,15 @@
+[build]
+  # Base directory for build step
+  base = "frontend"
+  
+  # Directory to publish
+  publish = "frontend/dist"
+
+  # Command to run for compiling the build
+  command = "npm run build"
+
+# Redirect all requests to index.html for Single Page Application (SPA) routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
