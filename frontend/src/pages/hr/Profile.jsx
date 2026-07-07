@@ -8,11 +8,11 @@ function HRProfile() {
 
   const initials = user?.name
     ? user.name
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
-        .toUpperCase()
-        .slice(0, 2)
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2)
     : "HR";
 
   // Stagger configurations (matching HR Dashboard)
@@ -133,7 +133,7 @@ function HRProfile() {
             </div>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
     </DashboardLayout>
   );
 }
