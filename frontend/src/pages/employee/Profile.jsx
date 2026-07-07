@@ -1,6 +1,6 @@
 import DashboardLayout from "../../layouts/DashboardLayout";
 import { useAuth, useData } from "../../hooks";
-import { FiUser, FiMail, FiShield, FiBriefcase, FiGrid } from "react-icons/fi";
+import { FiUser, FiMail, FiShield, FiBriefcase, FiGrid, FiHome, FiHash } from "react-icons/fi";
 import { motion } from "framer-motion";
 
 function EmployeeProfile() {
@@ -46,13 +46,13 @@ function EmployeeProfile() {
   return (
     <DashboardLayout>
       <motion.div
-        className="space-y-8 max-w-2xl"
+        className="space-y-8 max-w-2xl mx-auto w-full"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
         {/* Header */}
-        <motion.div variants={itemVariants}>
+        <motion.div variants={itemVariants} className="text-center">
           <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
             AUTHENTICATED CONSOLE IDENTITY
           </span>
@@ -74,7 +74,7 @@ function EmployeeProfile() {
           <div className="relative px-6 pb-8">
             {/* Avatar Circle */}
             <div
-              className="absolute -top-12 left-6 flex h-24 w-24 items-center justify-center rounded-full border-4 font-bold text-2xl"
+              className="absolute -top-12 left-1/2 -translate-x-1/2 flex h-24 w-24 items-center justify-center rounded-full border-4 font-bold text-2xl"
               style={{
                 backgroundColor: "#0A0A0C",
                 borderColor: "#18181B",
@@ -86,7 +86,7 @@ function EmployeeProfile() {
             </div>
 
             <div className="pt-16 space-y-6">
-              <div>
+              <div className="text-center">
                 <h2 className="text-xl font-bold text-white leading-tight">{user?.name}</h2>
                 <p className="text-xs font-semibold text-zinc-400 mt-1 uppercase font-mono tracking-wider">
                   {currentEmployee?.designation || user?.designation || "Staff Member"}
@@ -94,12 +94,12 @@ function EmployeeProfile() {
               </div>
 
               <div
-                className="grid gap-5 pt-6 text-sm"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-6 text-sm"
                 style={{ borderTop: "1px solid rgba(39, 39, 42, 0.4)" }}
               >
                 {/* Full name field */}
                 <div className="flex items-center gap-3.5">
-                  <FiUser className="text-zinc-500" size={18} />
+                  <FiUser className="text-zinc-500 flex-shrink-0" size={18} />
                   <div>
                     <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>FULL NAME</span>
                     <div className="text-xs font-semibold text-white mt-0.5">{user?.name}</div>
@@ -108,27 +108,45 @@ function EmployeeProfile() {
 
                 {/* Email address field */}
                 <div className="flex items-center gap-3.5">
-                  <FiMail className="text-zinc-500" size={18} />
+                  <FiMail className="text-zinc-500 flex-shrink-0" size={18} />
                   <div>
                     <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>EMAIL ADDRESS</span>
                     <div className="text-xs font-semibold text-white mt-0.5">{user?.email}</div>
                   </div>
                 </div>
 
+                {/* Company Name field */}
+                <div className="flex items-center gap-3.5">
+                  <FiHome className="text-zinc-500 flex-shrink-0" size={18} />
+                  <div>
+                    <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>COMPANY NAME</span>
+                    <div className="text-xs font-semibold text-white mt-0.5">{user?.companyName || "tiRRi Technologies"}</div>
+                  </div>
+                </div>
+
+                {/* Company ID field */}
+                <div className="flex items-center gap-3.5">
+                  <FiHash className="text-zinc-500 flex-shrink-0" size={18} />
+                  <div>
+                    <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>COMPANY ID</span>
+                    <div className="text-xs font-semibold text-white mt-0.5">{user?.companyId || "TIRRI"}</div>
+                  </div>
+                </div>
+
                 {/* Designation field */}
                 <div className="flex items-center gap-3.5">
-                  <FiBriefcase className="text-zinc-500" size={18} />
+                  <FiBriefcase className="text-zinc-500 flex-shrink-0" size={18} />
                   <div>
                     <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>DESIGNATION</span>
                     <div className="text-xs font-semibold text-white mt-0.5">
-                      {currentEmployee?.designation || "Software Engineer"}
+                      {currentEmployee?.designation || user?.designation || "Software Engineer"}
                     </div>
                   </div>
                 </div>
 
                 {/* Department field */}
                 <div className="flex items-center gap-3.5">
-                  <FiGrid className="text-zinc-500" size={18} />
+                  <FiGrid className="text-zinc-500 flex-shrink-0" size={18} />
                   <div>
                     <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>DEPARTMENT</span>
                     <div className="text-xs font-semibold text-white mt-0.5">
@@ -139,7 +157,7 @@ function EmployeeProfile() {
 
                 {/* Clearance Level field */}
                 <div className="flex items-center gap-3.5">
-                  <FiShield className="text-zinc-500" size={18} />
+                  <FiShield className="text-zinc-500 flex-shrink-0" size={18} />
                   <div>
                     <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>SYSTEM SECURITY ROLE</span>
                     <div className="mt-1">

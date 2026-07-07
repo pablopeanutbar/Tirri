@@ -1,5 +1,6 @@
+import { useState, useRef, useEffect } from "react";
 import StatusBadge from "../StatusBadge";
-import { FiCalendar, FiBriefcase, FiUser, FiEdit2, FiTrash2, FiInbox, FiPlay, FiCheckCircle } from "react-icons/fi";
+import { FiCalendar, FiBriefcase, FiUser, FiEdit2, FiTrash2, FiChevronDown } from "react-icons/fi";
 
 function TaskCard({
   task,
@@ -9,6 +10,21 @@ function TaskCard({
   onDelete = null,
   onStatusChange = null,
 }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    }
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isOpen]);
+
   const assigneeInitials = assignee
     ? assignee.name
         .split(" ")
@@ -38,7 +54,58 @@ function TaskCard({
         {/* Badges */}
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge type="priority" value={task.priority} />
-          <StatusBadge type="status" value={task.status} />
+          {onStatusChange ? (
+            <div className="relative" ref={dropdownRef}>
+              <button
+                type="button"
+                onClick={() => setIsOpen(!isOpen)}
+                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider font-mono border transition-all duration-200 cursor-pointer ${
+                  task.status === "Completed"
+                    ? "bg-emerald-500/10 text-emerald-450 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20"
+                    : task.status === "In Progress"
+                    ? "bg-blue-500/10 text-blue-450 text-blue-400 border-blue-500/20 hover:bg-blue-500/20"
+                    : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20 hover:bg-zinc-500/20"
+                }`}
+              >
+                <span>{task.status}</span>
+                <FiChevronDown size={11} className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              {isOpen && (
+                <div
+                  className="absolute left-0 mt-1.5 w-32 rounded-xl border p-1 shadow-2xl z-20 space-y-0.5"
+                  style={{
+                    background: "#0A0A0C",
+                    borderColor: "#27272A",
+                  }}
+                >
+                  {[
+                    { value: "Pending", label: "Pending", color: "#71717A" },
+                    { value: "In Progress", label: "In Progress", color: "#3b82f6" },
+                    { value: "Completed", label: "Completed", color: "#10b981" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => {
+                        onStatusChange(task.id, opt.value);
+                        setIsOpen(false);
+                      }}
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-[10px] font-medium text-zinc-350 hover:bg-[#18181B] hover:text-white transition flex items-center gap-2 cursor-pointer"
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: opt.color }}
+                      />
+                      <span>{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <StatusBadge type="status" value={task.status} />
+          )}
         </div>
 
         {/* Title & Description */}
@@ -61,7 +128,7 @@ function TaskCard({
               {assignee ? (
                 <span>Assigned to: {assignee.name}</span>
               ) : (
-                <span className="text-rose-450 text-rose-450 italic">Unassigned</span>
+                <span className="text-rose-450 italic">Unassigned</span>
               )}
             </div>
           )}
@@ -110,46 +177,6 @@ function TaskCard({
                 <FiTrash2 size={13} />
               </button>
             )}
-          </div>
-        )}
-
-        {/* Employee Status Change controls */}
-        {onStatusChange && (
-          <div className="flex items-center gap-3">
-            <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>
-              UPDATE STATUS:
-            </span>
-            <div className="flex items-center gap-1.5">
-              {task.status !== "Pending" && (
-                <button
-                  onClick={() => onStatusChange(task.id, "Pending")}
-                  className="flex h-8 w-8 items-center justify-center rounded bg-zinc-800/40 text-zinc-400 border border-zinc-700 hover:bg-zinc-850 hover:text-white transition cursor-pointer"
-                  title="Set as Pending"
-                >
-                  <FiInbox size={13} />
-                </button>
-              )}
-
-              {task.status !== "In Progress" && (
-                <button
-                  onClick={() => onStatusChange(task.id, "In Progress")}
-                  className="flex h-8 w-8 items-center justify-center rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 hover:bg-blue-500/20 hover:text-white transition cursor-pointer"
-                  title="Start Progress"
-                >
-                  <FiPlay size={13} />
-                </button>
-              )}
-
-              {task.status !== "Completed" && (
-                <button
-                  onClick={() => onStatusChange(task.id, "Completed")}
-                  className="flex h-8 w-8 items-center justify-center rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 hover:text-white transition cursor-pointer"
-                  title="Complete Task"
-                >
-                  <FiCheckCircle size={13} />
-                </button>
-              )}
-            </div>
           </div>
         )}
       </div>

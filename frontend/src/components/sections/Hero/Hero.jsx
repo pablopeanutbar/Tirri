@@ -9,12 +9,21 @@ function ActionCard({ title, description, delay = 0 }) {
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
+      whileHover={{
+        y: -4,
+        background: "linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%)",
+        borderColor: "rgba(255, 255, 255, 0.18)",
+        boxShadow: "inset 0 1px 0 0 rgba(255, 255, 255, 0.3), 0 20px 50px 0 rgba(0, 0, 0, 0.65)",
+      }}
       transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col items-center px-6 py-5 text-center"
+      className="flex flex-col items-center px-6 py-5 text-center cursor-default transition-all duration-300"
       style={{
-        background: "#18181B",
-        border: "1px solid #27272A",
+        background: "linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)",
+        backdropFilter: "blur(24px) saturate(180%)",
+        WebkitBackdropFilter: "blur(24px) saturate(180%)",
+        border: "1px solid rgba(255, 255, 255, 0.08)",
         borderRadius: "16px",
+        boxShadow: "inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 12px 40px 0 rgba(0, 0, 0, 0.5)",
       }}
     >
       <span

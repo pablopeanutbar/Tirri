@@ -1,6 +1,7 @@
+import { useState, useRef, useEffect } from "react";
 import StatusBadge from "../StatusBadge";
 import AvatarGroup from "../AvatarGroup";
-import { FiCalendar, FiDollarSign, FiEdit2, FiTrash2 } from "react-icons/fi";
+import { FiCalendar, FiDollarSign, FiEdit2, FiTrash2, FiChevronDown } from "react-icons/fi";
 
 function ProjectCard({
   project,
@@ -11,9 +12,23 @@ function ProjectCard({
   coworkerText = "",
   onStatusChange = null,
 }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    }
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isOpen]);
   return (
     <div
-      className="p-6 transition-all duration-300 flex flex-col justify-between rounded-2xl border"
+      className="p-5 transition-all duration-300 flex flex-col justify-between rounded-2xl border"
       style={{
         background: "#18181B",
         borderColor: "#27272A",
@@ -27,24 +42,65 @@ function ProjectCard({
         e.currentTarget.style.transform = "translateY(0)";
       }}
     >
-      <div className="space-y-4">
-        {/* Title and Badge */}
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="text-lg font-bold text-white line-clamp-1">{project.name}</h3>
+      <div className="space-y-3.5">
+        {/* Badges/Status Dropdown row */}
+        <div className="flex flex-wrap items-center gap-2">
           {onStatusChange ? (
-            <select
-              value={project.status}
-              onChange={(e) => onStatusChange(project.id, e.target.value)}
-              className="text-xs font-semibold rounded bg-[#0A0A0C] border border-[#27272A] px-2.5 py-1.5 text-white outline-none focus:border-zinc-400 transition cursor-pointer"
-            >
-              <option value="Planning">Planning</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Completed">Completed</option>
-            </select>
+            <div className="relative" ref={dropdownRef}>
+              <button
+                type="button"
+                onClick={() => setIsOpen(!isOpen)}
+                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider font-mono border transition-all duration-200 cursor-pointer ${
+                  project.status === "Completed"
+                    ? "bg-emerald-500/10 text-emerald-450 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20"
+                    : project.status === "In Progress"
+                    ? "bg-blue-500/10 text-blue-400 border-blue-500/20 hover:bg-blue-500/20"
+                    : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20 hover:bg-zinc-500/20"
+                }`}
+              >
+                <span>{project.status}</span>
+                <FiChevronDown size={11} className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              {isOpen && (
+                <div
+                  className="absolute left-0 mt-1.5 w-32 rounded-xl border p-1 shadow-2xl z-20 space-y-0.5"
+                  style={{
+                    background: "#0A0A0C",
+                    borderColor: "#27272A",
+                  }}
+                >
+                  {[
+                    { value: "Planning", label: "Planning", color: "#71717A" },
+                    { value: "In Progress", label: "In Progress", color: "#3b82f6" },
+                    { value: "Completed", label: "Completed", color: "#10b981" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => {
+                        onStatusChange(project.id, opt.value);
+                        setIsOpen(false);
+                      }}
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-[10px] font-medium text-zinc-350 hover:bg-[#18181B] hover:text-white transition flex items-center gap-2 cursor-pointer"
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: opt.color }}
+                      />
+                      <span>{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           ) : (
             <StatusBadge type="status" value={project.status} />
           )}
         </div>
+
+        {/* Title */}
+        <h3 className="text-base font-bold text-white line-clamp-1">{project.name}</h3>
 
         {/* Description */}
         <p className="text-sm text-zinc-400 line-clamp-2 min-h-[40px] leading-relaxed">
@@ -53,7 +109,7 @@ function ProjectCard({
 
         {/* Progress Bar (Optional) */}
         {progress !== null && (
-          <div className="space-y-2 pt-2">
+          <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between text-xs font-semibold text-zinc-400">
               <span>Project Progress</span>
               <span className="font-mono">{progress}%</span>
@@ -67,27 +123,21 @@ function ProjectCard({
           </div>
         )}
 
-        {/* Metadata grid */}
-        <div
-          className="grid grid-cols-2 gap-4 pt-4 text-xs font-semibold"
-          style={{ borderTop: "1px solid rgba(39, 39, 42, 0.4)", color: "#71717A" }}
-        >
-          <div className="flex items-center gap-2">
-            <FiCalendar className="text-zinc-500" size={15} />
-            <span>Deadline: {project.deadline}</span>
+        {/* Metadata info */}
+        <div className="flex flex-wrap gap-4 text-xs font-semibold text-zinc-500 pt-1">
+          <div className="flex items-center gap-1.5">
+            <FiCalendar size={14} />
+            <span>Due: {project.deadline}</span>
           </div>
-          <div className="flex items-center gap-2">
-            <FiDollarSign className="text-zinc-500" size={15} />
+          <div className="flex items-center gap-1.5">
+            <FiDollarSign size={14} />
             <span>Budget: ${Number(project.budget).toLocaleString()}</span>
           </div>
         </div>
       </div>
 
       {/* Footer (Avatars + Actions) */}
-      <div
-        className="mt-6 flex items-center justify-between pt-4"
-        style={{ borderTop: "1px solid rgba(39, 39, 42, 0.4)" }}
-      >
+      <div className="mt-5 flex items-center justify-between">
         <div className="flex items-center">
           <AvatarGroup members={assignedMembers} max={3} />
           {coworkerText ? (

@@ -86,7 +86,7 @@ function HRProjects() {
     e.preventDefault();
     setFormError("");
 
-    if (!name || !description || !deadline || !budget) {
+    if (!name || !description || !deadline) {
       setFormError("Please fill in all required fields.");
       return;
     }
@@ -96,7 +96,7 @@ function HRProjects() {
       description,
       status,
       deadline,
-      budget,
+      budget: budget || "0",
       assignedEmployees,
     };
 
@@ -258,12 +258,11 @@ function HRProjects() {
                 />
 
                 <Input
-                  label="Budget (USD) *"
+                  label="Budget (USD)"
                   type="number"
                   placeholder="e.g. 25000"
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
-                  required
                 />
               </div>
 

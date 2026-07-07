@@ -27,12 +27,12 @@ function Navbar() {
       className="sticky top-0 z-50 transition-all duration-300"
       style={{
         backgroundColor: isScrolled
-          ? "rgba(10, 10, 12, 0.85)"
-          : "rgba(10, 10, 12, 1)",
+          ? "rgba(10, 10, 12, 0.65)"
+          : "transparent",
         backdropFilter: isScrolled ? "blur(12px)" : "none",
         WebkitBackdropFilter: isScrolled ? "blur(12px)" : "none",
         borderBottom: isScrolled
-          ? "1px solid #27272A"
+          ? "1px solid rgba(255, 255, 255, 0.08)"
           : "1px solid transparent",
       }}
     >

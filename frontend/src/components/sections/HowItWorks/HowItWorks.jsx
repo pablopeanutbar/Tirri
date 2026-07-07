@@ -28,10 +28,12 @@ function HowItWorks() {
             style={{
               color: "#A1A1AA",
               fontSize: "11px",
-              background: "#18181B",
-              border: "1px solid #27272A",
+              background: "rgba(24, 24, 27, 0.45)",
+              border: "1px solid rgba(255, 255, 255, 0.08)",
               borderRadius: "9999px",
               padding: "5px 14px",
+              backdropFilter: "blur(8px)",
+              WebkitBackdropFilter: "blur(8px)",
             }}
           >
             DEPLOYMENT FLOW
@@ -81,11 +83,13 @@ function HowItWorks() {
                   style={{
                     width: "44px",
                     height: "44px",
-                    background: "#18181B",
-                    border: "1px solid #27272A",
+                    background: "rgba(24, 24, 27, 0.45)",
+                    border: "1px solid rgba(255, 255, 255, 0.08)",
                     borderRadius: "9999px",
                     color: "#FFFFFF",
                     fontSize: "13px",
+                    backdropFilter: "blur(8px)",
+                    WebkitBackdropFilter: "blur(8px)",
                   }}
                 >
                   {/* Subtle glow ring */}

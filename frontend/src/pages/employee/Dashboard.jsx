@@ -1,7 +1,6 @@
 import DashboardLayout from "../../layouts/DashboardLayout";
 import { useAuth, useData } from "../../hooks";
 import { FiCheckSquare, FiClock, FiActivity, FiFolder } from "react-icons/fi";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
 function EmployeeDashboard() {
@@ -23,6 +22,15 @@ function EmployeeDashboard() {
 
   // Projects where this employee is assigned
   const myProjects = projects.filter((p) => p.assignedEmployees.includes(empId));
+
+  // Group tasks by project
+  const tasksByProject = myProjects.map((proj) => {
+    const projTasks = myTasks.filter((t) => t.projectId === proj.id);
+    return {
+      project: proj,
+      tasks: projTasks,
+    };
+  }).filter(group => group.tasks.length > 0);
 
   // Animation variants
   const containerVariants = {
@@ -69,12 +77,9 @@ function EmployeeDashboard() {
 
         {/* Dynamic Metric Cards */}
         <motion.div variants={itemVariants} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <Link
-            to="/employee/projects"
-            className="group p-5 transition-all duration-200 rounded-2xl border"
+          <div
+            className="p-5 rounded-2xl border"
             style={{ background: "#18181B", borderColor: "#27272A" }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#3f3f46"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#27272A"; }}
           >
             <div className="flex items-center justify-between">
               <div>
@@ -88,14 +93,11 @@ function EmployeeDashboard() {
                 <FiFolder size={16} className="text-zinc-400" />
               </div>
             </div>
-          </Link>
+          </div>
 
-          <Link
-            to="/employee/tasks"
-            className="group p-5 transition-all duration-200 rounded-2xl border"
+          <div
+            className="p-5 rounded-2xl border"
             style={{ background: "#18181B", borderColor: "#27272A" }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#3f3f46"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#27272A"; }}
           >
             <div className="flex items-center justify-between">
               <div>
@@ -109,14 +111,11 @@ function EmployeeDashboard() {
                 <FiClock size={16} className="text-zinc-400" />
               </div>
             </div>
-          </Link>
+          </div>
 
-          <Link
-            to="/employee/tasks"
-            className="group p-5 transition-all duration-200 rounded-2xl border"
+          <div
+            className="p-5 rounded-2xl border"
             style={{ background: "#18181B", borderColor: "#27272A" }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#3f3f46"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#27272A"; }}
           >
             <div className="flex items-center justify-between">
               <div>
@@ -130,14 +129,11 @@ function EmployeeDashboard() {
                 <FiActivity size={16} className="text-zinc-400" />
               </div>
             </div>
-          </Link>
+          </div>
 
-          <Link
-            to="/employee/tasks"
-            className="group p-5 transition-all duration-200 rounded-2xl border"
+          <div
+            className="p-5 rounded-2xl border"
             style={{ background: "#18181B", borderColor: "#27272A" }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#3f3f46"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#27272A"; }}
           >
             <div className="flex items-center justify-between">
               <div>
@@ -151,7 +147,7 @@ function EmployeeDashboard() {
                 <FiCheckSquare size={16} className="text-emerald-400" />
               </div>
             </div>
-          </Link>
+          </div>
         </motion.div>
 
         {/* Main Split Grid */}
@@ -163,14 +159,11 @@ function EmployeeDashboard() {
           >
             <div className="flex items-center justify-between">
               <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
-                YOUR PROJECTS COMMITMENTS
+                YOUR PROJECTS
               </span>
-              <Link to="/employee/projects" className="font-mono-label text-[9px] hover:text-white transition-colors link-underline" style={{ color: "#A1A1AA" }}>
-                View All
-              </Link>
             </div>
             
-            <div className="divide-y divide-[#27272A]/50 border-t border-[#27272A]/50">
+            <div className="space-y-6">
               {myProjects.length === 0 ? (
                 <p className="text-xs text-zinc-500 py-6 italic text-center">You are not currently assigned to any projects.</p>
               ) : (
@@ -178,25 +171,34 @@ function EmployeeDashboard() {
                   const projTasks = tasks.filter((t) => t.projectId === proj.id);
                   const completedProjTasks = projTasks.filter((t) => t.status === "Completed").length;
                   const progress = projTasks.length > 0 ? Math.round((completedProjTasks / projTasks.length) * 100) : 0;
-
+ 
                   return (
-                    <div key={proj.id} className="py-4 first:pt-0 last:pb-0 space-y-3">
-                      <div className="flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-white">{proj.name}</span>
-                          <select
-                            value={proj.status}
-                            onChange={(e) => updateProject(proj.id, { status: e.target.value })}
-                            className="text-[9px] font-bold text-zinc-400 bg-[#0A0A0C] border border-[#27272A] rounded px-2 py-0.5 outline-none cursor-pointer focus:border-zinc-400 transition"
-                          >
-                            <option value="Planning">Planning</option>
-                            <option value="In Progress">In Progress</option>
-                            <option value="Completed">Completed</option>
-                          </select>
+                    <div key={proj.id} className="py-5 first:pt-0 last:pb-0 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <span className="text-base font-bold text-white tracking-tight">{proj.name}</span>
+                            <span className={`inline-block rounded px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider font-mono border ${
+                              proj.status === "Completed"
+                                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                                : proj.status === "In Progress"
+                                ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
+                                : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20"
+                            }`}>
+                              {proj.status}
+                            </span>
+                          </div>
+                          <div className="text-xs text-zinc-400 flex items-center gap-1.5">
+                            <span className="font-mono-label text-[8px]" style={{ color: "#71717A", letterSpacing: "0.05em" }}>DUE / DEADLINE:</span>
+                            <span className="font-semibold text-zinc-300">{proj.deadline}</span>
+                          </div>
                         </div>
-                        <span className="font-bold text-zinc-400 font-mono">{progress}%</span>
+                        <div className="flex flex-col items-start sm:items-end">
+                          <span className="font-mono-label text-[8px]" style={{ color: "#71717A" }}>COMPLETION RATE</span>
+                          <span className="text-lg font-bold text-white font-mono mt-0.5">{progress}%</span>
+                        </div>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-[#0A0A0C] border border-[#27272A]/40 overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-[#0A0A0C] border border-[#27272A] overflow-hidden">
                         <div className="h-full bg-white rounded-full transition-all duration-350" style={{ width: `${progress}%` }}></div>
                       </div>
                     </div>
@@ -206,60 +208,48 @@ function EmployeeDashboard() {
             </div>
           </div>
 
-          {/* Pending Tasks Queue */}
+          {/* Tasks Grouped by Project */}
           <div
             className="rounded-2xl p-6 border space-y-4"
             style={{ background: "#18181B", borderColor: "#27272A" }}
           >
             <div className="flex items-center justify-between">
               <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
-                IMMEDIATE BACKLOG
+                TASKS BY PROJECT
               </span>
-              <Link to="/employee/tasks" className="font-mono-label text-[9px] hover:text-white transition-colors link-underline" style={{ color: "#A1A1AA" }}>
-                View Tasks
-              </Link>
             </div>
             
-            <div className="space-y-3 border-t border-[#27272A]/50 pt-4">
-              {myTasks.filter((t) => t.status !== "Completed").length === 0 ? (
-                <p className="text-xs text-zinc-500 py-6 italic text-center">All caught up! No incomplete tasks.</p>
+            <div className="space-y-4 max-h-[350px] overflow-y-auto pr-1 pt-1">
+              {tasksByProject.length === 0 ? (
+                <p className="text-xs text-zinc-500 py-6 italic text-center">No assigned tasks.</p>
               ) : (
-                myTasks
-                  .filter((t) => t.status !== "Completed")
-                  .slice(0, 4)
-                  .map((t) => (
-                    <div
-                      key={t.id}
-                      className="flex items-start justify-between gap-3 p-3 rounded-xl border"
-                      style={{ background: "#0A0A0C/30", borderColor: "#27272A/80" }}
-                    >
-                      <div className="space-y-0.5 flex-1 min-w-0">
-                        <div className="text-xs font-semibold text-white truncate">{t.title}</div>
-                        <div className="text-[9px] text-zinc-500 font-mono mt-0.5">Due: {t.deadline}</div>
-                      </div>
-                      <div className="flex flex-col items-end gap-2 shrink-0">
-                        <span className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
-                          t.priority === "High"
-                            ? "bg-rose-500/10 text-rose-450 text-rose-450 border border-rose-500/20"
-                            : t.priority === "Medium"
-                            ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                            : "bg-blue-500/10 text-blue-450 text-blue-400 border border-blue-500/20"
-                        }`}>
-                          {t.priority}
-                        </span>
-                        
-                        <select
-                          value={t.status}
-                          onChange={(e) => updateTask(t.id, { status: e.target.value })}
-                          className="text-[9px] font-bold text-zinc-400 bg-[#0A0A0C] border border-[#27272A] rounded px-1.5 py-0.5 outline-none cursor-pointer focus:border-zinc-400 transition"
-                        >
-                          <option value="Pending">Pending</option>
-                          <option value="In Progress">In Progress</option>
-                          <option value="Completed">Completed</option>
-                        </select>
-                      </div>
+                tasksByProject.map((group) => (
+                  <div key={group.project.id} className="space-y-2">
+                    <div className="text-[9px] font-bold text-zinc-500 uppercase font-mono tracking-wider">
+                      {group.project.name}
                     </div>
-                  ))
+                    <div className="space-y-2 pl-2 border-l border-[#27272A]">
+                      {group.tasks.map((t) => (
+                        <div
+                          key={t.id}
+                          className="flex items-center justify-between gap-3 p-2.5 rounded-xl border"
+                          style={{ background: "#0A0A0C", borderColor: "#27272A" }}
+                        >
+                          <span className="text-xs font-semibold text-white truncate">{t.title}</span>
+                          <span className={`inline-block rounded px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider font-mono border ${
+                            t.status === "Completed"
+                              ? "bg-emerald-500/10 text-emerald-450 text-emerald-400 border-emerald-500/20"
+                              : t.status === "In Progress"
+                              ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
+                              : "bg-zinc-500/10 text-zinc-400 border-zinc-500/20"
+                          }`}>
+                            {t.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))
               )}
             </div>
           </div>

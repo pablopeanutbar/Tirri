@@ -79,8 +79,11 @@ function Signup() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="w-full max-w-[500px] rounded-2xl p-8"
           style={{
-            background: "#18181B",
-            border: "1px solid #27272A",
+            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)",
+            backdropFilter: "blur(24px) saturate(180%)",
+            WebkitBackdropFilter: "blur(24px) saturate(180%)",
+            border: "1px solid rgba(255, 255, 255, 0.08)",
+            boxShadow: "inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 12px 40px 0 rgba(0, 0, 0, 0.5)",
           }}
         >
           {/* Form Header */}
@@ -120,7 +123,7 @@ function Signup() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
+                  className="w-full px-4 py-2.5 bg-black/25 border border-white/5 backdrop-blur-xs rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400/50 transition-colors"
                 />
               </div>
 
@@ -134,7 +137,7 @@ function Signup() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
+                  className="w-full px-4 py-2.5 bg-black/25 border border-white/5 backdrop-blur-xs rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400/50 transition-colors"
                 />
               </div>
             </div>
@@ -151,7 +154,7 @@ function Signup() {
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
+                  className="w-full px-4 py-2.5 bg-black/25 border border-white/5 backdrop-blur-xs rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400/50 transition-colors"
                 />
               </div>
 
@@ -165,7 +168,7 @@ function Signup() {
                   value={companyId}
                   onChange={(e) => setCompanyId(e.target.value.toUpperCase())}
                   required
-                  className="w-full px-4 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors font-mono tracking-wider"
+                  className="w-full px-4 py-2.5 bg-black/25 border border-white/5 backdrop-blur-xs rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400/50 transition-colors font-mono tracking-wider"
                 />
               </div>
             </div>
@@ -183,7 +186,7 @@ function Signup() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="w-full pl-4 pr-10 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
+                    className="w-full pl-4 pr-10 py-2.5 bg-black/25 border border-white/5 backdrop-blur-xs rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400/50 transition-colors"
                   />
                   <button
                     type="button"
@@ -207,7 +210,7 @@ function Signup() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
-                    className="w-full pl-4 pr-10 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
+                    className="w-full pl-4 pr-10 py-2.5 bg-black/25 border border-white/5 backdrop-blur-xs rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400/50 transition-colors"
                   />
                   <button
                     type="button"
@@ -270,8 +273,11 @@ function Signup() {
             animate={{ opacity: 1, scale: 1 }}
             className="w-full max-w-sm rounded-2xl p-8 text-center"
             style={{
-              background: "#18181B",
-              border: "1px solid #27272A",
+              background: "rgba(24, 24, 27, 0.65)",
+              backdropFilter: "blur(16px)",
+              WebkitBackdropFilter: "blur(16px)",
+              border: "1px solid rgba(255, 255, 255, 0.08)",
+              boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
             }}
           >
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 mb-4">
@@ -289,9 +295,11 @@ function Signup() {
             <div
               className="p-4 border mb-6"
               style={{
-                background: "#0A0A0C",
-                borderColor: "#27272A",
+                background: "rgba(10, 10, 12, 0.3)",
+                borderColor: "rgba(255, 255, 255, 0.04)",
                 borderRadius: "12px",
+                backdropFilter: "blur(8px)",
+                WebkitBackdropFilter: "blur(8px)",
               }}
             >
               <p className="font-mono-label mb-2" style={{ color: "#71717A", fontSize: "10px" }}>

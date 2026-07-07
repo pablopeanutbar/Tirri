@@ -9,12 +9,15 @@ import {
   FiUser,
   FiLogOut,
 } from "react-icons/fi";
-import { useAuth } from "../../../hooks";
+import { useAuth, useData } from "../../../hooks";
 
 function Topbar() {
   const { user, logout } = useAuth();
+  const { employees, projects, tasks } = useData();
   const [isOpen, setIsOpen] = useState(false);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const notifRef = useRef(null);
   const navigate = useNavigate();
 
   const initials = user?.name
@@ -26,11 +29,14 @@ function Topbar() {
         .slice(0, 2)
     : "TP";
 
-  // Handle click outside to close dropdown
+  // Handle click outside to close dropdowns
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsOpen(false);
+      }
+      if (notifRef.current && !notifRef.current.contains(event.target)) {
+        setIsNotifOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -43,6 +49,58 @@ function Topbar() {
     logout();
     navigate("/login");
   };
+
+  // Find current employee
+  const currentEmployee = employees.find(
+    (emp) => emp.email.toLowerCase() === user?.email.toLowerCase()
+  );
+  const empId = currentEmployee?.id || "";
+
+  let notificationsList = [];
+  let hasNotifications = false;
+
+  if (user?.role === "hr") {
+    // HR notifications: completed tasks and projects
+    const completedProjects = projects
+      .filter((p) => p.status === "Completed")
+      .map((p) => ({
+        id: p.id,
+        text: `Project "${p.name}" has been marked Completed.`,
+        subtext: "COMPLETED PROJECT ARCHITECTURE",
+      }));
+
+    const completedTasks = tasks
+      .filter((t) => t.status === "Completed")
+      .map((t) => {
+        const proj = projects.find((p) => p.id === t.projectId);
+        return {
+          id: t.id,
+          text: `Task "${t.title}" for project "${proj?.name || 'Project'}" has been marked Completed.`,
+          subtext: "COMPLETED TASK VECTOR",
+        };
+      });
+
+    notificationsList = [...completedProjects, ...completedTasks]
+      .sort((a, b) => b.id.localeCompare(a.id))
+      .slice(0, 5);
+
+    hasNotifications = notificationsList.length > 0;
+  } else if (user?.role === "employee") {
+    // Employee notifications: latest assigned projects
+    const myAssignedProjects = projects
+      .filter((p) => p.assignedEmployees.includes(empId))
+      .map((p) => ({
+        id: p.id,
+        text: `You have been assigned to Project "${p.name}".`,
+        subtext: `DUE/DEADLINE: ${p.deadline}`,
+      }));
+
+    notificationsList = [...myAssignedProjects]
+      .sort((a, b) => b.id.localeCompare(a.id))
+      .slice(0, 5);
+
+    hasNotifications = notificationsList.length > 0;
+  }
 
   return (
     <header
@@ -77,12 +135,63 @@ function Topbar() {
       {/* Right Side */}
       <div className="flex items-center gap-5">
         {/* Notification Bell */}
-        <button
-          className="relative rounded p-2 text-zinc-400 hover:text-white hover:bg-[#18181B] border border-transparent hover:border-[#27272A] transition-all duration-200"
-        >
-          <FiBell size={20} />
-          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
-        </button>
+        <div className="relative" ref={notifRef}>
+          <button
+            onClick={() => setIsNotifOpen(!isNotifOpen)}
+            className="relative rounded p-2 text-zinc-400 hover:text-white hover:bg-[#18181B] border border-transparent hover:border-[#27272A] transition-all duration-200 cursor-pointer"
+          >
+            <FiBell size={20} />
+            {hasNotifications && (
+              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
+            )}
+          </button>
+
+          <AnimatePresence>
+            {isNotifOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -8, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.95 }}
+                transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute right-0 mt-2 w-80 rounded-2xl border p-2 shadow-2xl z-50 space-y-1"
+                style={{
+                  backgroundColor: "#18181B",
+                  borderColor: "#27272A",
+                }}
+              >
+                <div className="px-3 py-2 pb-2.5 flex items-center justify-between" style={{ borderBottom: "1px solid #27272A" }}>
+                  <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                    Notifications
+                  </span>
+                  {hasNotifications && (
+                    <span className="inline-block rounded-full bg-red-500/10 text-red-400 border border-red-500/20 px-2 py-0.5 text-[9px] font-bold font-mono">
+                      NEW
+                    </span>
+                  )}
+                </div>
+
+                <div className="py-1 max-h-[300px] overflow-y-auto divide-y divide-[#27272A]/50">
+                  {notificationsList.length === 0 ? (
+                    <p className="text-xs text-zinc-500 py-6 italic text-center">No recent alerts in this vector.</p>
+                  ) : (
+                    notificationsList.map((item) => (
+                      <div key={item.id} className="px-3 py-3 hover:bg-[#0A0A0C] transition duration-150 space-y-1">
+                        <p className="text-xs text-zinc-300 leading-normal">
+                          {item.text}
+                        </p>
+                        {item.subtext && (
+                          <p className="text-[10px] text-zinc-500 font-mono">
+                            {item.subtext}
+                          </p>
+                        )}
+                      </div>
+                    ))
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         {/* Profile Dropdown */}
         <div className="relative" ref={dropdownRef}>

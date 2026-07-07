@@ -5,7 +5,7 @@ function CTA() {
   return (
     <section
       className="relative overflow-hidden"
-      style={{ background: "#0A0A0C", padding: "80px 0" }}
+      style={{ background: "transparent", padding: "80px 0" }}
     >
       {/* Top divider */}
       <div
@@ -17,9 +17,12 @@ function CTA() {
         <motion.div
           className="relative overflow-hidden text-center"
           style={{
-            background: "#18181B",
-            border: "1px solid #27272A",
-            borderRadius: "8px",
+            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)",
+            backdropFilter: "blur(24px) saturate(180%)",
+            WebkitBackdropFilter: "blur(24px) saturate(180%)",
+            border: "1px solid rgba(255, 255, 255, 0.08)",
+            borderRadius: "16px",
+            boxShadow: "inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 12px 40px 0 rgba(0, 0, 0, 0.5)",
             padding: "64px 24px",
           }}
           initial={{ opacity: 0, y: 20 }}
@@ -43,10 +46,12 @@ function CTA() {
               style={{
                 color: "#A1A1AA",
                 fontSize: "11px",
-                background: "#0A0A0C",
-                border: "1px solid #27272A",
+                background: "rgba(10, 10, 12, 0.5)",
+                border: "1px solid rgba(255, 255, 255, 0.05)",
                 borderRadius: "9999px",
                 padding: "5px 14px",
+                backdropFilter: "blur(4px)",
+                WebkitBackdropFilter: "blur(4px)",
               }}
             >
               INITIALIZE WORKSPACE
