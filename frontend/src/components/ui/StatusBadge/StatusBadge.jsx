@@ -11,8 +11,9 @@ function StatusBadge({ type = "status", value }) {
       case "Low":
         return "bg-blue-500/10 text-blue-400 border-blue-500/20";
 
-      // Projects & Tasks Completed
+      // Projects & Tasks Completed, Employee Active
       case "Completed":
+      case "Active":
         return "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
       case "In Progress":
         return "bg-blue-500/10 text-blue-400 border-blue-500/20";
@@ -21,6 +22,7 @@ function StatusBadge({ type = "status", value }) {
       case "Planning":
         return "bg-amber-500/10 text-amber-400 border-amber-500/20";
       case "On Hold":
+      case "Inactive":
         return "bg-rose-500/10 text-rose-400 border-rose-500/20";
 
       // Task Pending
@@ -34,6 +36,7 @@ function StatusBadge({ type = "status", value }) {
     switch (value) {
       case "High":
       case "On Hold":
+      case "Inactive":
         return "bg-rose-500";
       case "Medium":
       case "Planning":
@@ -42,6 +45,7 @@ function StatusBadge({ type = "status", value }) {
       case "In Progress":
         return "bg-blue-500";
       case "Completed":
+      case "Active":
         return "bg-emerald-500";
       case "Pending":
       default:

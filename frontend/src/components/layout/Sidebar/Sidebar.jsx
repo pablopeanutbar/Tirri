@@ -24,7 +24,7 @@ function Sidebar({ role = "hr" }) {
 
   return (
     <aside
-      className="flex h-screen w-72 flex-col"
+      className="flex h-screen w-72 flex-col fixed left-0 top-0 z-20"
       style={{
         backgroundColor: "#0A0A0C",
         borderRight: "1px solid #27272A",

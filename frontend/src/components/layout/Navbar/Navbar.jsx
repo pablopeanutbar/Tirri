@@ -58,7 +58,7 @@ function Navbar() {
           {[
             { label: "Platform", href: "#features" },
             { label: "Architecture", href: "#about" },
-            { label: "Contact", href: "#contact" },
+            { label: "About", href: "#contact" },
           ].map((link) => (
             <a
               key={link.label}

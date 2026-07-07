@@ -169,7 +169,7 @@ function Features() {
         >
           <div className="flex items-center justify-between mb-6">
             <span className="font-mono-label" style={{ color: "#71717A", fontSize: "11px" }}>
-              SPRINT VELOCITY — LAST 7 DAYS
+              TASK DATABASE — LAST 7 DAYS
             </span>
             <span
               className="inline-flex items-center gap-1.5 font-mono-label"
@@ -185,9 +185,9 @@ function Features() {
 
           {/* KPI row */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
-            <KPITile label="TASKS COMPLETED" value="1,247" />
-            <KPITile label="ACTIVE SPRINTS" value="12" />
-            <KPITile label="TEAM VELOCITY" value="94%" />
+            <KPITile label="TASKS COMPLETED" value="00" />
+            <KPITile label="ACTIVE TASKS" value="00" />
+            <KPITile label="TEAM VELOCITY" value="0%" />
           </div>
         </motion.div>
 

@@ -16,11 +16,10 @@ function DashboardLayout({ children }) {
       {/* AI Chatbot FAB */}
       <AIChatButton />
 
-      {/* Sidebar & Content area positioned above background */}
       <div className="flex flex-1 relative z-10">
         <Sidebar role={role} />
 
-        <div className="flex flex-1 flex-col overflow-hidden">
+        <div className="flex flex-1 flex-col overflow-hidden pl-72">
           <Topbar />
 
           <main className="flex-1 p-8 overflow-y-auto">

@@ -65,7 +65,7 @@ function EmployeeDashboard() {
         {/* Welcome Banner */}
         <motion.div variants={itemVariants}>
           <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
-            MEMBER CONSOLE OVERVIEW
+            EMPLOYEE CONSOLE 
           </span>
           <h1 className="text-2xl font-bold tracking-tight text-white mt-1">
             Hello, {user?.name || "Team Member"}!

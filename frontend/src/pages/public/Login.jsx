@@ -70,7 +70,7 @@ function Login() {
               Workspace Login
             </h2>
             <p className="text-xs" style={{ color: "#A1A1AA" }}>
-              Access your synchronized enterprise workspace.
+              Access your synchronized company workspace.
             </p>
           </div>
 

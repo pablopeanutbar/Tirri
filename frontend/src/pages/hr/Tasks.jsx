@@ -140,9 +140,6 @@ function HRTasks() {
         {/* Header */}
         <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
-              ORCHESTRATION backlog
-            </span>
             <h1 className="text-2xl font-bold tracking-tight text-white mt-1">Tasks</h1>
             <p className="text-xs text-zinc-400 mt-1">
               Create tasks, set priority, assign to team members of specific projects, and monitor progress.

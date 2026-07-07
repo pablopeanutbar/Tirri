@@ -126,11 +126,11 @@ function CTA() {
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-1 h-1 rounded-full" style={{ background: "#71717A" }} />
-                SOC 2 Compliant
+                Responsive
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-1 h-1 rounded-full" style={{ background: "#71717A" }} />
-                99.9% SLA
+               24/7 support
               </span>
             </div>
           </div>

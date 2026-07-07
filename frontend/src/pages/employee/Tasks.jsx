@@ -65,9 +65,6 @@ function EmployeeTasks() {
       >
         {/* Header */}
         <motion.div variants={itemVariants}>
-          <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
-            ASSIGNED TASK BACKLOG
-          </span>
           <h1 className="text-2xl font-bold tracking-tight text-white mt-1">My Tasks</h1>
           <p className="text-xs text-zinc-400 mt-1">
             Track, execute, and update the status of your assigned tasks.

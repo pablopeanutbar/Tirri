@@ -82,9 +82,9 @@ function Hero() {
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
-            Synthesize your projects
+            Everything your team needs to manage projects
             <br />
-            into clear strategic vectors.
+            powered by AI
           </motion.h1>
 
           {/* Body text */}
@@ -95,9 +95,8 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35 }}
           >
-            tiRRi captures ambient telemetry from across your workspace and deploys
-            adaptive models to coordinate teams, optimize sprints, and track milestones
-            in real time.
+            
+Organize projects, assign work, monitor deadlines, and collaborate in one clean workspace designed for HRs, managers, and modern teams.
           </motion.p>
 
           {/* CTA Buttons */}

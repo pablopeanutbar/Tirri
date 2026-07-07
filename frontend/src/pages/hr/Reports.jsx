@@ -61,9 +61,6 @@ function HRReports() {
       >
         {/* Header */}
         <motion.div variants={itemVariants}>
-          <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
-            WORKSPACE TELEMETRY REPORTS
-          </span>
           <h1 className="text-2xl font-bold tracking-tight text-white mt-1">Reports & Analytics</h1>
           <p className="text-xs text-zinc-400 mt-1">
             Monitor real-time task completion, project statuses, and overall resource allocation.

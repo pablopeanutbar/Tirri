@@ -170,9 +170,6 @@ function HREmployees() {
         {/* Top Header */}
         <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
-              TEAM DIRECTORY CONSOLE
-            </span>
             <h1 className="text-2xl font-bold tracking-tight text-white mt-1">Employees</h1>
             <p className="text-xs text-zinc-400 mt-1">
               Manage team members, roles, departments and their status.
@@ -201,7 +198,7 @@ function HREmployees() {
             className="text-xs font-semibold tracking-wide font-mono px-4 py-2.5 rounded-xl border"
             style={{ color: "#A1A1AA", background: "#18181B", borderColor: "#27272A" }}
           >
-            ACTIVE NODES: {filteredEmployees.length}
+            TOTAL EMPLOYEES: {filteredEmployees.length}
           </div>
         </motion.div>
 
