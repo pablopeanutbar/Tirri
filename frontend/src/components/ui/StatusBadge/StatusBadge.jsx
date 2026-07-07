@@ -5,28 +5,28 @@ function StatusBadge({ type = "status", value }) {
     switch (value) {
       // Priorities
       case "High":
-        return "bg-rose-50 text-rose-700 border-rose-100";
+        return "bg-rose-500/10 text-rose-400 border-rose-500/20";
       case "Medium":
-        return "bg-amber-50 text-amber-700 border-amber-100";
+        return "bg-amber-500/10 text-amber-400 border-amber-500/20";
       case "Low":
-        return "bg-blue-50 text-blue-700 border-blue-100";
+        return "bg-blue-500/10 text-blue-400 border-blue-500/20";
 
       // Projects & Tasks Completed
       case "Completed":
-        return "bg-emerald-50 text-emerald-700 border-emerald-100";
+        return "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
       case "In Progress":
-        return "bg-blue-50 text-blue-700 border-blue-100";
+        return "bg-blue-500/10 text-blue-400 border-blue-500/20";
       
       // Project Planning / On Hold
       case "Planning":
-        return "bg-amber-50 text-amber-700 border-amber-100";
+        return "bg-amber-500/10 text-amber-400 border-amber-500/20";
       case "On Hold":
-        return "bg-rose-50 text-rose-700 border-rose-100";
+        return "bg-rose-500/10 text-rose-400 border-rose-500/20";
 
       // Task Pending
       case "Pending":
       default:
-        return "bg-slate-50 text-slate-700 border-slate-100";
+        return "bg-zinc-800 text-zinc-400 border-zinc-700";
     }
   };
 
@@ -45,7 +45,7 @@ function StatusBadge({ type = "status", value }) {
         return "bg-emerald-500";
       case "Pending":
       default:
-        return "bg-slate-400";
+        return "bg-zinc-500";
     }
   };
 
@@ -54,12 +54,12 @@ function StatusBadge({ type = "status", value }) {
   return (
     <span
       className={clsx(
-        "inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold tracking-wide",
+        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold font-mono tracking-wider uppercase",
         getBadgeStyles()
       )}
     >
       {showDot && (
-        <span className={clsx("mr-1.5 h-1.5 w-1.5 rounded-full shrink-0", getIndicatorStyles())}></span>
+        <span className={clsx("mr-1.5 h-1 w-1 rounded-full shrink-0", getIndicatorStyles())}></span>
       )}
       {value}
     </span>

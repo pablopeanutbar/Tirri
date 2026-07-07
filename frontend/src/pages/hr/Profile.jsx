@@ -1,6 +1,7 @@
 import DashboardLayout from "../../layouts/DashboardLayout";
 import { useAuth } from "../../hooks";
 import { FiUser, FiMail, FiShield, FiBriefcase } from "react-icons/fi";
+import { motion } from "framer-motion";
 
 function HRProfile() {
   const { user } = useAuth();
@@ -14,66 +15,115 @@ function HRProfile() {
         .slice(0, 2)
     : "HR";
 
+  // Stagger configurations (matching HR Dashboard)
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
+  };
+
   return (
     <DashboardLayout>
-      <div className="space-y-6 max-w-2xl">
+      <motion.div
+        className="space-y-8 max-w-2xl"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         {/* Header */}
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Profile Details</h1>
-          <p className="mt-1 text-sm text-slate-500">
+        <motion.div variants={itemVariants}>
+          <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+            AUTHENTICATED CONSOLE IDENTITY
+          </span>
+          <h1 className="text-2xl font-bold tracking-tight text-white mt-1">Profile Details</h1>
+          <p className="text-xs text-zinc-400 mt-1">
             View your authenticated credentials and role clearances.
           </p>
-        </div>
+        </motion.div>
 
         {/* Profile Card */}
-        <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+        <motion.div
+          variants={itemVariants}
+          className="overflow-hidden rounded-2xl border"
+          style={{ background: "#18181B", borderColor: "#27272A" }}
+        >
           {/* Header Banner */}
-          <div className="h-32 bg-blue-600"></div>
+          <div className="h-32 bg-[#0A0A0C]" style={{ borderBottom: "1px solid #27272A" }}></div>
 
           {/* User Details */}
-          <div className="relative px-6 pb-6">
+          <div className="relative px-6 pb-8">
             {/* Avatar Circle */}
-            <div className="absolute -top-12 left-6 flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-blue-50 text-2xl font-extrabold text-blue-600 shadow-md">
+            <div
+              className="absolute -top-12 left-6 flex h-24 w-24 items-center justify-center rounded-full border-4 font-bold text-2xl"
+              style={{
+                backgroundColor: "#0A0A0C",
+                borderColor: "#18181B",
+                borderWidth: "4px",
+                color: "#FFFFFF",
+              }}
+            >
               {initials}
             </div>
 
-            <div className="pt-16 space-y-4">
+            <div className="pt-16 space-y-6">
               <div>
-                <h2 className="text-2xl font-extrabold text-slate-900">{user?.name || "Kartikeya"}</h2>
-                <p className="text-sm font-semibold text-blue-600">{user?.designation || "HR Manager"}</p>
+                <h2 className="text-xl font-bold text-white leading-tight">{user?.name || "Kartikeya"}</h2>
+                <p className="text-xs font-semibold text-zinc-400 mt-1 uppercase font-mono tracking-wider">{user?.designation || "HR Manager"}</p>
               </div>
 
-              <div className="grid gap-4 border-t pt-6 text-sm text-slate-600">
+              <div
+                className="grid gap-5 pt-6 text-sm"
+                style={{ borderTop: "1px solid rgba(39, 39, 42, 0.4)" }}
+              >
+                {/* Full name field */}
                 <div className="flex items-center gap-3.5">
-                  <FiUser className="text-slate-400" size={18} />
+                  <FiUser className="text-zinc-500" size={18} />
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Full Name</div>
-                    <div className="font-semibold text-slate-800 mt-0.5">{user?.name}</div>
+                    <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>FULL NAME</span>
+                    <div className="text-xs font-semibold text-white mt-0.5">{user?.name}</div>
                   </div>
                 </div>
 
+                {/* Email address field */}
                 <div className="flex items-center gap-3.5">
-                  <FiMail className="text-slate-400" size={18} />
+                  <FiMail className="text-zinc-500" size={18} />
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Email Address</div>
-                    <div className="font-semibold text-slate-800 mt-0.5">{user?.email}</div>
+                    <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>EMAIL ADDRESS</span>
+                    <div className="text-xs font-semibold text-white mt-0.5">{user?.email}</div>
                   </div>
                 </div>
 
+                {/* Designation field */}
                 <div className="flex items-center gap-3.5">
-                  <FiBriefcase className="text-slate-400" size={18} />
+                  <FiBriefcase className="text-zinc-500" size={18} />
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Designation</div>
-                    <div className="font-semibold text-slate-800 mt-0.5">{user?.designation}</div>
+                    <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>DESIGNATION</span>
+                    <div className="text-xs font-semibold text-white mt-0.5">{user?.designation}</div>
                   </div>
                 </div>
 
+                {/* Role field */}
                 <div className="flex items-center gap-3.5">
-                  <FiShield className="text-slate-400" size={18} />
+                  <FiShield className="text-zinc-500" size={18} />
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">System Role</div>
-                    <div className="mt-0.5">
-                      <span className="inline-flex rounded-full bg-blue-50 px-2 py-0.5 text-xs font-bold uppercase text-blue-700 border border-blue-100">
+                    <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>SYSTEM SECURITY ROLE</span>
+                    <div className="mt-1">
+                      <span className="inline-flex rounded-full bg-blue-500/10 border border-blue-500/20 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-blue-400 font-mono">
                         {user?.role}
                       </span>
                     </div>
@@ -82,7 +132,7 @@ function HRProfile() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </DashboardLayout>
   );

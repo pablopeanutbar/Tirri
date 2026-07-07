@@ -1,6 +1,7 @@
 import DashboardLayout from "../../layouts/DashboardLayout";
 import { useData } from "../../hooks";
 import { FiCheckCircle, FiClock, FiActivity, FiFolder } from "react-icons/fi";
+import { motion } from "framer-motion";
 
 function HRReports() {
   const { projects, tasks } = useData();
@@ -28,129 +29,209 @@ function HRReports() {
     };
   });
 
+  // Stagger configurations (matching HR Dashboard)
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
+  };
+
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <motion.div
+        className="space-y-8"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         {/* Header */}
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Reports & Analytics</h1>
-          <p className="mt-1 text-sm text-slate-500">
+        <motion.div variants={itemVariants}>
+          <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+            WORKSPACE TELEMETRY REPORTS
+          </span>
+          <h1 className="text-2xl font-bold tracking-tight text-white mt-1">Reports & Analytics</h1>
+          <p className="text-xs text-zinc-400 mt-1">
             Monitor real-time task completion, project statuses, and overall resource allocation.
           </p>
-        </div>
+        </motion.div>
 
         {/* Global Stats Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 shrink-0">
-              <FiFolder size={22} />
+        <motion.div variants={itemVariants} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Card 1 */}
+          <div
+            className="p-5 rounded-2xl border flex items-center gap-4"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div
+              className="flex h-10 w-10 items-center justify-center rounded border shrink-0"
+              style={{ background: "#0A0A0C", borderColor: "#27272A" }}
+            >
+              <FiFolder size={18} className="text-zinc-400" />
             </div>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Projects</div>
-              <div className="mt-1 text-2xl font-bold text-slate-900">{projects.length}</div>
+              <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>Total Projects</span>
+              <div className="text-xl font-bold text-white tracking-tight mt-0.5">{projects.length}</div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50 text-slate-600 shrink-0">
-              <FiClock size={22} />
+          {/* Card 2 */}
+          <div
+            className="p-5 rounded-2xl border flex items-center gap-4"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div
+              className="flex h-10 w-10 items-center justify-center rounded border shrink-0"
+              style={{ background: "#0A0A0C", borderColor: "#27272A" }}
+            >
+              <FiClock size={18} className="text-zinc-400" />
             </div>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Tasks Pending</div>
-              <div className="mt-1 text-2xl font-bold text-slate-900">{pendingTasks}</div>
+              <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>Tasks Pending</span>
+              <div className="text-xl font-bold text-white tracking-tight mt-0.5 font-mono">{pendingTasks}</div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 shrink-0">
-              <FiActivity size={22} />
+          {/* Card 3 */}
+          <div
+            className="p-5 rounded-2xl border flex items-center gap-4"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div
+              className="flex h-10 w-10 items-center justify-center rounded border shrink-0"
+              style={{ background: "#0A0A0C", borderColor: "#27272A" }}
+            >
+              <FiActivity size={18} className="text-zinc-400" />
             </div>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">In Progress</div>
-              <div className="mt-1 text-2xl font-bold text-slate-900">{inProgressTasks}</div>
+              <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>In Progress</span>
+              <div className="text-xl font-bold text-white tracking-tight mt-0.5 font-mono">{inProgressTasks}</div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 shrink-0">
-              <FiCheckCircle size={22} />
+          {/* Card 4 */}
+          <div
+            className="p-5 rounded-2xl border flex items-center gap-4"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div
+              className="flex h-10 w-10 items-center justify-center rounded border shrink-0"
+              style={{ background: "#0A0A0C", borderColor: "#27272A" }}
+            >
+              <FiCheckCircle size={18} className="text-emerald-400" />
             </div>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Completed</div>
-              <div className="mt-1 text-2xl font-bold text-slate-900">{completedTasks}</div>
+              <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>Completed</span>
+              <div className="text-xl font-bold text-white tracking-tight mt-0.5 font-mono">{completedTasks}</div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Global Progress Card */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs">
-          <h3 className="text-base font-bold text-slate-900">Overall Task Completion Rate</h3>
+        <motion.div
+          variants={itemVariants}
+          className="p-6 rounded-2xl border"
+          style={{ background: "#18181B", borderColor: "#27272A" }}
+        >
+          <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+            OVERALL TASK COMPLETION RATE
+          </span>
           <div className="mt-4 flex items-center gap-4">
-            <div className="relative h-4 w-full rounded-full bg-slate-100 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-blue-600 transition-all duration-500"
-                style={{ width: `${taskCompletionRate}%` }}
-              ></div>
+            <div className="relative h-2 w-full rounded-full bg-[#0A0A0C] border border-[#27272A]/40 overflow-hidden">
+              <motion.div
+                className="h-full rounded-full bg-white"
+                initial={{ width: 0 }}
+                animate={{ width: `${taskCompletionRate}%` }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+              />
             </div>
-            <span className="text-lg font-extrabold text-slate-900 shrink-0">{taskCompletionRate}%</span>
+            <span className="text-lg font-bold text-white shrink-0 font-mono">{taskCompletionRate}%</span>
           </div>
-          <div className="mt-4 grid grid-cols-3 text-xs text-slate-400 font-medium border-t pt-4">
+          <div
+            className="mt-6 grid grid-cols-3 text-[10px] font-semibold font-mono text-zinc-500 pt-4"
+            style={{ borderTop: "1px solid rgba(39, 39, 42, 0.4)" }}
+          >
             <div className="text-center">
-              <span className="inline-block h-2 w-2 rounded-full bg-slate-400 mr-1.5"></span>
-              Pending: {pendingTasks}
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-zinc-550 mr-1.5" style={{ background: "#71717A" }}></span>
+              PENDING: {pendingTasks}
             </div>
-            <div className="text-center border-x">
-              <span className="inline-block h-2 w-2 rounded-full bg-blue-500 mr-1.5"></span>
-              In Progress: {inProgressTasks}
+            <div className="text-center" style={{ borderLeft: "1px solid rgba(39, 39, 42, 0.4)", borderRight: "1px solid rgba(39, 39, 42, 0.4)" }}>
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-500 mr-1.5"></span>
+              IN PROGRESS: {inProgressTasks}
             </div>
             <div className="text-center">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 mr-1.5"></span>
-              Completed: {completedTasks}
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+              COMPLETED: {completedTasks}
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Projects Progress Breakdown */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs space-y-4">
+        <motion.div
+          variants={itemVariants}
+          className="p-6 rounded-2xl border space-y-4"
+          style={{ background: "#18181B", borderColor: "#27272A" }}
+        >
           <div>
-            <h3 className="text-base font-bold text-slate-900">Project Performance</h3>
-            <p className="text-xs text-slate-400 mt-1">Completion rate per active project based on assigned tasks.</p>
+            <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+              PROJECT PERFORMANCE VECTORS
+            </span>
+            <p className="text-[10px] text-zinc-500 mt-1 uppercase font-semibold">Completion rate per active project based on assigned tasks.</p>
           </div>
-          <div className="space-y-5">
+          
+          <div className="space-y-5 border-t border-[#27272A]/50 pt-4">
             {projectStats.length === 0 ? (
-              <p className="text-sm text-slate-400 text-center py-6">No projects to evaluate.</p>
+              <p className="text-xs text-zinc-500 py-6 italic text-center">No projects to evaluate.</p>
             ) : (
               projectStats.map((proj) => (
                 <div key={proj.id} className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center justify-between text-xs font-semibold">
                     <div>
-                      <span className="font-semibold text-slate-800">{proj.name}</span>
-                      <span className="ml-2 text-xs text-slate-400">
+                      <span className="text-white">{proj.name}</span>
+                      <span className="ml-2 text-[10px] text-zinc-500 font-mono">
                         ({proj.completedTasks}/{proj.totalTasks} Tasks)
                       </span>
                     </div>
-                    <span className="font-bold text-slate-800">{proj.progress}%</span>
+                    <span className="font-mono text-zinc-400">{proj.progress}%</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${
-                        proj.progress === 100
-                          ? "bg-emerald-600"
-                          : proj.progress > 50
-                          ? "bg-blue-600"
-                          : proj.progress > 0
-                          ? "bg-amber-500"
-                          : "bg-slate-300"
-                      }`}
-                      style={{ width: `${proj.progress}%` }}
-                    ></div>
+                  <div className="h-1.5 w-full rounded-full bg-[#0A0A0C] border border-[#27272A]/40 overflow-hidden">
+                    <motion.div
+                      className={`h-full rounded-full`}
+                      style={{
+                        background:
+                          proj.progress === 100
+                            ? "#10b981"
+                            : proj.progress > 50
+                            ? "#ffffff"
+                            : proj.progress > 0
+                            ? "#f59e0b"
+                            : "#27272A",
+                      }}
+                      initial={{ width: 0 }}
+                      animate={{ width: `${proj.progress}%` }}
+                      transition={{ duration: 0.5, ease: "easeOut" }}
+                    />
                   </div>
                 </div>
               ))
             )}
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </DashboardLayout>
   );
 }

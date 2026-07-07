@@ -3,44 +3,130 @@ import { Link } from "react-router-dom";
 
 function CTA() {
   return (
-    <section className="px-8 py-24 bg-slate-50/50 relative overflow-hidden">
-      {/* Background decoration elements */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 -z-10 h-72 w-72 rounded-full bg-blue-400/5 blur-[80px]"></div>
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 -z-10 h-72 w-72 rounded-full bg-indigo-400/5 blur-[80px]"></div>
+    <section
+      className="relative overflow-hidden"
+      style={{ background: "#0A0A0C", padding: "80px 0" }}
+    >
+      {/* Top divider */}
+      <div
+        className="absolute top-0 left-0 right-0"
+        style={{ height: "1px", background: "#27272A" }}
+      />
 
-      <div className="mx-auto max-w-5xl">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+      <div className="mx-auto max-w-[1200px] px-6">
+        <motion.div
+          className="relative overflow-hidden text-center"
+          style={{
+            background: "#18181B",
+            border: "1px solid #27272A",
+            borderRadius: "8px",
+            padding: "64px 24px",
+          }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 px-8 py-16 text-center text-white shadow-xl shadow-blue-500/10 md:py-20 md:px-16"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Radial light source on card background */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent)] pointer-events-none"></div>
+          {/* Radial glow overlay */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(ellipse 50% 60% at 50% 30%, rgba(255,255,255,0.02) 0%, transparent 70%)",
+            }}
+          />
 
-          <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl leading-tight">
-              Ready to Organize Your Workspace?
+          <div className="relative max-w-[560px] mx-auto" style={{ zIndex: 1 }}>
+            {/* Label */}
+            <span
+              className="inline-flex items-center mb-6 font-mono-label"
+              style={{
+                color: "#A1A1AA",
+                fontSize: "11px",
+                background: "#0A0A0C",
+                border: "1px solid #27272A",
+                borderRadius: "9999px",
+                padding: "5px 14px",
+              }}
+            >
+              INITIALIZE WORKSPACE
+            </span>
+
+            <h2
+              className="display-lg mb-5"
+              style={{
+                color: "#FFFFFF",
+                fontSize: "clamp(24px, 4vw, 42px)",
+              }}
+            >
+              Ready to initialize
+              <br />
+              your workspace?
             </h2>
 
-            <p className="mx-auto text-lg text-blue-100 max-w-md">
-              Start managing team workspaces, assignments, and milestones with tiRRi today.
+            <p
+              className="text-base leading-relaxed mb-8"
+              style={{ color: "#A1A1AA" }}
+            >
+              Synthesize milestones, assign tasks, and track team progress
+              with enterprise-grade speed. Deploy in minutes.
             </p>
 
-            <div className="pt-4 flex flex-wrap justify-center gap-4">
+            {/* Buttons */}
+            <div className="flex flex-wrap justify-center gap-3 mb-10">
               <Link
                 to="/signup"
-                className="inline-block rounded-xl bg-white px-8 py-3.5 text-sm font-bold text-blue-600 shadow-md shadow-slate-900/10 transition hover:scale-[1.03] active:scale-[0.98] duration-200"
+                className="inline-flex items-center gap-2 px-7 py-3 text-sm font-semibold transition-all duration-200 hover:opacity-90"
+                style={{
+                  background: "#FFFFFF",
+                  color: "#0A0A0C",
+                  borderRadius: "8px",
+                }}
               >
-                Create a Workspace
+                Create Workspace
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </Link>
               <Link
                 to="/login"
-                className="inline-block rounded-xl border border-white/35 bg-white/10 backdrop-blur-xs px-8 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition hover:scale-[1.03] active:scale-[0.98] duration-200"
+                className="inline-flex items-center px-7 py-3 text-sm font-medium transition-all duration-200"
+                style={{
+                  color: "#A1A1AA",
+                  border: "1px solid #27272A",
+                  borderRadius: "8px",
+                  background: "transparent",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = "#3f3f46";
+                  e.currentTarget.style.color = "#FFFFFF";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = "#27272A";
+                  e.currentTarget.style.color = "#A1A1AA";
+                }}
               >
                 Login to Account
               </Link>
+            </div>
+
+            {/* Enterprise metadata */}
+            <div
+              className="flex flex-wrap items-center justify-center gap-4 font-mono-label"
+              style={{ color: "#71717A", fontSize: "10px" }}
+            >
+              <span className="flex items-center gap-1.5">
+                <span className="w-1 h-1 rounded-full" style={{ background: "#71717A" }} />
+                Enterprise-Ready
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-1 h-1 rounded-full" style={{ background: "#71717A" }} />
+                SOC 2 Compliant
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-1 h-1 rounded-full" style={{ background: "#71717A" }} />
+                99.9% SLA
+              </span>
             </div>
           </div>
         </motion.div>

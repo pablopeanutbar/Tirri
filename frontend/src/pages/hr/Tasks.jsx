@@ -5,6 +5,8 @@ import { FiPlus, FiSearch, FiX } from "react-icons/fi";
 import Button from "../../components/ui/Buttons/Button";
 import Input from "../../components/ui/Input/Input";
 import TaskCard from "../../components/ui/TaskCard";
+import Select from "../../components/ui/Select/Select";
+import { motion } from "framer-motion";
 
 function HRTasks() {
   const { tasks, projects, employees, addTask, updateTask, deleteTask } = useData();
@@ -21,6 +23,28 @@ function HRTasks() {
   const [priority, setPriority] = useState("Medium");
   const [status, setStatus] = useState("Pending");
   const [formError, setFormError] = useState("");
+
+  // Animation stagger configurations
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
+  };
 
   const handleOpenAddModal = () => {
     setEditingTask(null);
@@ -107,44 +131,64 @@ function HRTasks() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <motion.div
+        className="space-y-8"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         {/* Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Tasks</h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+              ORCHESTRATION backlog
+            </span>
+            <h1 className="text-2xl font-bold tracking-tight text-white mt-1">Tasks</h1>
+            <p className="text-xs text-zinc-400 mt-1">
               Create tasks, set priority, assign to team members of specific projects, and monitor progress.
             </p>
           </div>
           <Button onClick={handleOpenAddModal} className="cursor-pointer">
             <FiPlus className="mr-2" /> Add Task
           </Button>
-        </div>
+        </motion.div>
 
         {/* Analytics stats */}
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Tasks</div>
-            <div className="mt-2 text-2xl font-bold text-slate-900">{totalCount}</div>
+        <motion.div variants={itemVariants} className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div
+            className="p-5 rounded-2xl border"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>Total Tasks</div>
+            <div className="mt-2 text-2xl font-bold text-white tracking-tight">{totalCount}</div>
           </div>
-          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Pending</div>
-            <div className="mt-2 text-2xl font-bold text-slate-500">{pendingCount}</div>
+          <div
+            className="p-5 rounded-2xl border"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>Pending</div>
+            <div className="mt-2 text-2xl font-bold text-zinc-400 tracking-tight font-mono">{pendingCount}</div>
           </div>
-          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">In Progress</div>
-            <div className="mt-2 text-2xl font-bold text-blue-600">{inProgressCount}</div>
+          <div
+            className="p-5 rounded-2xl border"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>In Progress</div>
+            <div className="mt-2 text-2xl font-bold text-blue-400 tracking-tight font-mono">{inProgressCount}</div>
           </div>
-          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Completed</div>
-            <div className="mt-2 text-2xl font-bold text-emerald-600">{completedCount}</div>
+          <div
+            className="p-5 rounded-2xl border"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>Completed</div>
+            <div className="mt-2 text-2xl font-bold text-emerald-400 tracking-tight font-mono">{completedCount}</div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Filter */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="relative flex-1 max-w-md">
-            <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+            <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
               <FiSearch />
             </span>
             <input
@@ -152,16 +196,19 @@ function HRTasks() {
               placeholder="Search by title, description, project, assignee..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-xl border border-[#27272A] bg-[#18181B] py-2.5 pl-10 pr-4 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-zinc-400"
             />
           </div>
-        </div>
+        </motion.div>
 
         {/* Tasks List */}
-        <div className="space-y-4">
+        <motion.div variants={itemVariants} className="space-y-4">
           {filteredTasks.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 p-12 text-center text-slate-400">
-              No tasks found. Create a new one!
+            <div
+              className="p-12 text-center border-dashed border-2 rounded-2xl"
+              style={{ background: "rgba(24, 24, 27, 0.4)", borderColor: "#27272A", color: "#71717A" }}
+            >
+              No task modules currently mapped. Initialize a task to populate backlog.
             </div>
           ) : (
             filteredTasks.map((task) => {
@@ -180,27 +227,33 @@ function HRTasks() {
               );
             })
           )}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-slate-100">
-            <div className="flex items-center justify-between border-b pb-4">
-              <h3 className="text-xl font-bold text-slate-900">
-                {editingTask ? "Edit Task" : "Add New Task"}
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <div
+            className="w-full max-w-md rounded-2xl p-6 shadow-2xl border"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div className="flex items-center justify-between pb-4" style={{ borderBottom: "1px solid #27272A" }}>
+              <h3 className="text-lg font-bold text-white">
+                {editingTask ? "Edit Task Details" : "Initialize New Task"}
               </h3>
               <button
                 onClick={handleCloseModal}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-950 transition cursor-pointer"
+                className="rounded p-1.5 text-zinc-400 hover:bg-[#0A0A0C] hover:text-white border border-transparent hover:border-[#27272A] transition cursor-pointer"
               >
-                <FiX size={20} />
+                <FiX size={18} />
               </button>
             </div>
 
             {formError && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-xs text-red-600 border border-red-100">
+              <div
+                className="mt-4 rounded p-3 text-xs border"
+                style={{ color: "#ef4444", background: "rgba(239, 68, 68, 0.05)", borderColor: "rgba(239, 68, 68, 0.2)" }}
+              >
                 {formError}
               </div>
             )}
@@ -215,55 +268,41 @@ function HRTasks() {
                 required
               />
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Description *</label>
+              <div className="space-y-1.5">
+                <label className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+                  DESCRIPTION *
+                </label>
                 <textarea
                   placeholder="Task details..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm min-h-[60px]"
+                  className="w-full rounded-xl border border-[#27272A] bg-[#0A0A0C] px-4 py-3 text-white placeholder-zinc-650 placeholder-zinc-500 outline-none transition focus:border-zinc-400 text-sm min-h-[80px]"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Project *</label>
-                  <select
-                    value={projectId}
-                    onChange={(e) => {
-                      setProjectId(e.target.value);
-                      setAssignedTo(""); // Reset assigned user when project changes
-                    }}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
-                    required
-                  >
-                    <option value="">Select Project</option>
-                    {projects.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {/* Project Custom Dropdown */}
+                <Select
+                  label="PROJECT *"
+                  value={projectId}
+                  onChange={(val) => {
+                    setProjectId(val);
+                    setAssignedTo("");
+                  }}
+                  options={projects.map((p) => ({ value: p.id, label: p.name }))}
+                  placeholder="Select Project"
+                />
 
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Assign To *</label>
-                  <select
-                    value={assignedTo}
-                    onChange={(e) => setAssignedTo(e.target.value)}
-                    disabled={!projectId}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm disabled:bg-slate-50 disabled:text-slate-400"
-                    required
-                  >
-                    <option value="">{projectId ? "Select Assignee" : "Choose Project first"}</option>
-                    {eligibleEmployees.map((emp) => (
-                      <option key={emp.id} value={emp.id}>
-                        {emp.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {/* Assignee Custom Dropdown */}
+                <Select
+                  label="ASSIGN TO *"
+                  value={assignedTo}
+                  onChange={setAssignedTo}
+                  disabled={!projectId}
+                  options={eligibleEmployees.map((emp) => ({ value: emp.id, label: emp.name }))}
+                  placeholder={projectId ? "Select Assignee" : "Choose Project first"}
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -275,47 +314,38 @@ function HRTasks() {
                   required
                 />
 
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Priority</label>
-                  <select
-                    value={priority}
-                    onChange={(e) => setPriority(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
-                  >
-                    <option value="Low">Low</option>
-                    <option value="Medium">Medium</option>
-                    <option value="High">High</option>
-                  </select>
-                </div>
+                {/* Priority Custom Dropdown */}
+                <Select
+                  label="PRIORITY"
+                  value={priority}
+                  onChange={setPriority}
+                  options={[
+                    { value: "Low", label: "Low" },
+                    { value: "Medium", label: "Medium" },
+                    { value: "High", label: "High" },
+                  ]}
+                />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Task Status</label>
-                <select
-                  value={status}
-                  onChange={(e) => setStatus(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
-                >
-                  <option value="Pending">Pending</option>
-                  <option value="In Progress">In Progress</option>
-                  <option value="Completed">Completed</option>
-                </select>
-              </div>
+              {/* Status Custom Dropdown */}
+              <Select
+                label="TASK STATUS"
+                value={status}
+                onChange={setStatus}
+                options={[
+                  { value: "Pending", label: "Pending" },
+                  { value: "In Progress", label: "In Progress" },
+                  { value: "Completed", label: "Completed" },
+                ]}
+              />
 
-              <div className="mt-6 flex justify-end gap-3 border-t pt-4">
-                <button
-                  type="button"
-                  onClick={handleCloseModal}
-                  className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer"
-                >
+              <div className="mt-6 flex justify-end gap-3 pt-4" style={{ borderTop: "1px solid #27272A" }}>
+                <Button variant="outline" onClick={handleCloseModal}>
                   Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 shadow-sm transition cursor-pointer"
-                >
+                </Button>
+                <Button type="submit">
                   {editingTask ? "Save Changes" : "Assign Task"}
-                </button>
+                </Button>
               </div>
             </form>
           </div>

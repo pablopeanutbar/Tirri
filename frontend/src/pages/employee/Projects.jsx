@@ -1,6 +1,7 @@
 import DashboardLayout from "../../layouts/DashboardLayout";
 import { useAuth, useData } from "../../hooks";
 import ProjectCard from "../../components/ui/ProjectCard";
+import { motion } from "framer-motion";
 
 function EmployeeProjects() {
   const { user } = useAuth();
@@ -19,22 +20,55 @@ function EmployeeProjects() {
     updateProject(projectId, { status: newStatus });
   };
 
+  // Animation variants (matching HR Dashboard)
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
+  };
+
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <motion.div
+        className="space-y-8"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         {/* Header */}
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">My Projects</h1>
-          <p className="mt-1 text-sm text-slate-500">
+        <motion.div variants={itemVariants}>
+          <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+            ASSIGNED ARCHITECTURES
+          </span>
+          <h1 className="text-2xl font-bold tracking-tight text-white mt-1">My Projects</h1>
+          <p className="text-xs text-zinc-400 mt-1">
             View details and tracking metrics of projects you are assigned to.
           </p>
-        </div>
+        </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid gap-6 md:grid-cols-2">
+        <motion.div variants={itemVariants} className="grid gap-6 md:grid-cols-2">
           {myProjects.length === 0 ? (
-            <div className="col-span-full rounded-2xl border border-dashed border-slate-200 p-12 text-center text-slate-400">
-              You are not currently assigned to any active projects.
+            <div
+              className="col-span-full p-12 text-center border-dashed border-2 rounded-2xl"
+              style={{ background: "rgba(24, 24, 27, 0.4)", borderColor: "#27272A", color: "#71717A" }}
+            >
+              You are not currently assigned to any active project vectors.
             </div>
           ) : (
             myProjects.map((proj) => {
@@ -64,8 +98,8 @@ function EmployeeProjects() {
               );
             })
           )}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </DashboardLayout>
   );
 }

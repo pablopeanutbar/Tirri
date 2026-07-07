@@ -5,6 +5,8 @@ import { FiPlus, FiSearch, FiX, FiUsers } from "react-icons/fi";
 import Button from "../../components/ui/Buttons/Button";
 import Input from "../../components/ui/Input/Input";
 import ProjectCard from "../../components/ui/ProjectCard";
+import Select from "../../components/ui/Select/Select";
+import { motion } from "framer-motion";
 
 function HRProjects() {
   const { projects, employees, addProject, updateProject, deleteProject } = useData();
@@ -20,6 +22,28 @@ function HRProjects() {
   const [budget, setBudget] = useState("");
   const [assignedEmployees, setAssignedEmployees] = useState([]);
   const [formError, setFormError] = useState("");
+
+  // Stagger configurations (snappy transitions for active workspace feel)
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
+  };
 
   const handleOpenAddModal = () => {
     setEditingProject(null);
@@ -99,24 +123,32 @@ function HRProjects() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <motion.div
+        className="space-y-8"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         {/* Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Projects</h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+              ARCHITECTURE ROADMAP
+            </span>
+            <h1 className="text-2xl font-bold tracking-tight text-white mt-1">Projects</h1>
+            <p className="text-xs text-zinc-400 mt-1">
               Create and manage projects, assign team members, and set budgets.
             </p>
           </div>
           <Button onClick={handleOpenAddModal} className="cursor-pointer">
             <FiPlus className="mr-2" /> Add Project
           </Button>
-        </div>
+        </motion.div>
 
         {/* Filters */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="relative flex-1 max-w-md">
-            <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+            <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
               <FiSearch />
             </span>
             <input
@@ -124,19 +156,25 @@ function HRProjects() {
               placeholder="Search projects..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-xl border border-[#27272A] bg-[#18181B] py-2.5 pl-10 pr-4 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-zinc-400"
             />
           </div>
-          <div className="text-sm font-medium text-slate-500 bg-slate-100 py-2 px-4 rounded-xl">
-            Total Projects: {filteredProjects.length}
+          <div
+            className="text-xs font-semibold tracking-wide font-mono px-4 py-2.5 rounded-xl border"
+            style={{ color: "#A1A1AA", background: "#18181B", borderColor: "#27272A" }}
+          >
+            ACTIVE VECTORS: {filteredProjects.length}
           </div>
-        </div>
+        </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid gap-6 md:grid-cols-2">
+        <motion.div variants={itemVariants} className="grid gap-6 md:grid-cols-2">
           {filteredProjects.length === 0 ? (
-            <div className="col-span-full rounded-2xl border border-dashed border-slate-200 p-12 text-center text-slate-400">
-              No projects found. Create a new one to get started!
+            <div
+              className="col-span-full p-12 text-center border-dashed border-2 rounded-2xl"
+              style={{ background: "rgba(24, 24, 27, 0.4)", borderColor: "#27272A", color: "#71717A" }}
+            >
+              No project vectors found. Create a new one to initialize timeline.
             </div>
           ) : (
             filteredProjects.map((proj) => {
@@ -156,27 +194,33 @@ function HRProjects() {
               );
             })
           )}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl border border-slate-100 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b pb-4">
-              <h3 className="text-xl font-bold text-slate-900">
-                {editingProject ? "Edit Project" : "Add New Project"}
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <div
+            className="w-full max-w-lg rounded-2xl p-6 shadow-2xl border max-h-[90vh] overflow-y-auto"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div className="flex items-center justify-between pb-4" style={{ borderBottom: "1px solid #27272A" }}>
+              <h3 className="text-lg font-bold text-white">
+                {editingProject ? "Edit Project Details" : "Initialize New Project"}
               </h3>
               <button
                 onClick={handleCloseModal}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-950 transition cursor-pointer"
+                className="rounded p-1.5 text-zinc-400 hover:bg-[#0A0A0C] hover:text-white border border-transparent hover:border-[#27272A] transition cursor-pointer"
               >
-                <FiX size={20} />
+                <FiX size={18} />
               </button>
             </div>
 
             {formError && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-xs text-red-600 border border-red-100">
+              <div
+                className="mt-4 rounded p-3 text-xs border"
+                style={{ color: "#ef4444", background: "rgba(239, 68, 68, 0.05)", borderColor: "rgba(239, 68, 68, 0.2)" }}
+              >
                 {formError}
               </div>
             )}
@@ -191,13 +235,15 @@ function HRProjects() {
                 required
               />
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Description *</label>
+              <div className="space-y-1.5">
+                <label className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+                  DESCRIPTION *
+                </label>
                 <textarea
                   placeholder="Enter project details and goals..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm min-h-[80px]"
+                  className="w-full rounded-xl border border-[#27272A] bg-[#0A0A0C] px-4 py-3 text-white placeholder-zinc-650 placeholder-zinc-500 outline-none transition focus:border-zinc-400 text-sm min-h-[80px]"
                   required
                 />
               </div>
@@ -221,45 +267,44 @@ function HRProjects() {
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Project Status</label>
-                <select
-                  value={status}
-                  onChange={(e) => setStatus(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
-                >
-                  <option value="Planning">Planning</option>
-                  <option value="In Progress">In Progress</option>
-                  <option value="On Hold">On Hold</option>
-                  <option value="Completed">Completed</option>
-                </select>
-              </div>
+              {/* Status Custom Dropdown */}
+              <Select
+                label="PROJECT STATUS"
+                value={status}
+                onChange={setStatus}
+                options={[
+                  { value: "Planning", label: "Planning" },
+                  { value: "In Progress", label: "In Progress" },
+                  { value: "On Hold", label: "On Hold" },
+                  { value: "Completed", label: "Completed" },
+                ]}
+              />
 
               {/* Employees checklist */}
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
-                  <FiUsers size={16} /> Assign Employees
+              <div className="space-y-1.5">
+                <label className="font-mono-label text-[10px] flex items-center gap-1.5" style={{ color: "#71717A" }}>
+                  <FiUsers size={14} /> ASSIGN DEVELOPER NODES
                 </label>
-                <div className="max-h-[140px] overflow-y-auto rounded-xl border border-slate-200 p-3 space-y-2 bg-white">
+                <div className="max-h-[140px] overflow-y-auto rounded-xl border border-[#27272A] p-3 space-y-2 bg-[#0A0A0C]">
                   {employees.filter((emp) => emp.status === "Active").length === 0 ? (
-                    <p className="text-xs text-slate-400 text-center py-4">No active employees to assign.</p>
+                    <p className="text-xs text-zinc-500 text-center py-4">No active nodes to assign.</p>
                   ) : (
                     employees
                       .filter((emp) => emp.status === "Active")
                       .map((emp) => (
                         <label
                           key={emp.id}
-                          className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 transition cursor-pointer text-sm"
+                          className="flex items-center gap-3 p-2 rounded hover:bg-[#18181B] hover:text-white transition cursor-pointer text-sm text-zinc-300"
                         >
                           <input
                             type="checkbox"
                             checked={assignedEmployees.includes(emp.id)}
                             onChange={() => handleEmployeeToggle(emp.id)}
-                            className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
+                            className="rounded border-[#27272A] bg-[#0A0A0C] text-white focus:ring-0 focus:ring-offset-0 h-4 w-4 cursor-pointer"
                           />
                           <div className="flex flex-col">
-                            <span className="font-semibold text-slate-800">{emp.name}</span>
-                            <span className="text-xs text-slate-400">{emp.designation} ({emp.department})</span>
+                            <span className="font-semibold text-white text-xs">{emp.name}</span>
+                            <span className="text-[10px] text-zinc-500 mt-0.5">{emp.designation} ({emp.department})</span>
                           </div>
                         </label>
                       ))
@@ -267,20 +312,13 @@ function HRProjects() {
                 </div>
               </div>
 
-              <div className="mt-6 flex justify-end gap-3 border-t pt-4">
-                <button
-                  type="button"
-                  onClick={handleCloseModal}
-                  className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer"
-                >
+              <div className="mt-6 flex justify-end gap-3 pt-4" style={{ borderTop: "1px solid #27272A" }}>
+                <Button variant="outline" onClick={handleCloseModal}>
                   Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 shadow-sm transition cursor-pointer"
-                >
-                  {editingProject ? "Save Changes" : "Create Project"}
-                </button>
+                </Button>
+                <Button type="submit">
+                  {editingProject ? "Save Changes" : "Initialize Project"}
+                </Button>
               </div>
             </form>
           </div>

@@ -1,1 +1,199 @@
 @import "tailwindcss";
+
+/* ============================================================
+   SYNAPSE DESIGN SYSTEM — Design Tokens
+   Based on: Synapse | Enterprise Intelligence by Meng To
+   ============================================================ */
+
+:root {
+  /* Color tokens */
+  --syn-primary: #0A0A0C;
+  --syn-secondary: #FFFFFF;
+  --syn-accent: #0A0A0C;
+  --syn-background: #0A0A0C;
+  --syn-surface: #18181B;
+  --syn-surface-elevated: #1f1f23;
+  --syn-text-primary: #FFFFFF;
+  --syn-text-secondary: #A1A1AA;
+  --syn-text-tertiary: #71717A;
+  --syn-border: #27272A;
+  --syn-border-subtle: #1e1e22;
+
+  /* Typography */
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --sp-base: 8px;
+  --sp-gap: 16px;
+  --sp-card: 24px;
+  --sp-section: 80px;
+
+  /* Radii */
+  --radius-card: 8px;
+  --radius-control: 8px;
+  --radius-pill: 9999px;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  background-color: var(--syn-background);
+  color: var(--syn-text-primary);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   Custom scrollbar
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--syn-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--syn-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--syn-text-tertiary);
+}
+
+/* ============================================================
+   Typography utilities
+   ============================================================ */
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   Keyframe animations
+   ============================================================ */
+
+@keyframes syn-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes syn-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes syn-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes syn-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes syn-bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: syn-fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-dot {
+  animation: syn-pulse-dot 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: syn-float 6s ease-in-out infinite;
+}
+
+/* Premium Sliding Underline Animation */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-underline:hover::after,
+.group:hover .group-hover\:link-underline::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}

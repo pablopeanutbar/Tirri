@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FiBell,
   FiChevronDown,
@@ -8,7 +9,6 @@ import {
   FiUser,
   FiLogOut,
 } from "react-icons/fi";
-import Input from "../../ui/Input/Input";
 import { useAuth } from "../../../hooks";
 
 function Topbar() {
@@ -45,87 +45,128 @@ function Topbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 flex h-20 items-center justify-between border-b bg-white px-8">
-
+    <header
+      className="sticky top-0 z-40 flex h-20 items-center justify-between px-8"
+      style={{
+        backgroundColor: "#0A0A0C",
+        borderBottom: "1px solid #27272A",
+      }}
+    >
       {/* Left Side */}
-
       <div className="flex items-center gap-4">
-
-        <button className="rounded-lg p-2 hover:bg-gray-100 lg:hidden">
-          <FiMenu size={22} />
+        <button
+          className="rounded p-2 text-zinc-400 hover:text-white transition duration-200 lg:hidden"
+          style={{ background: "#18181B", border: "1px solid #27272A" }}
+        >
+          <FiMenu size={20} />
         </button>
 
+        {/* Custom Dark Search Input */}
         <div className="relative hidden md:block">
-          <Input
-            placeholder="Search..."
-            leftIcon={<FiSearch />}
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500">
+            <FiSearch size={16} />
+          </span>
+          <input
+            type="text"
+            placeholder="Search workspace..."
+            className="w-64 pl-10 pr-4 py-2 bg-[#18181B] border border-[#27272A] rounded text-sm text-white placeholder-zinc-650 placeholder-zinc-500 focus:outline-none focus:border-zinc-450 focus:border-zinc-400 transition-colors"
           />
         </div>
-
       </div>
 
       {/* Right Side */}
-
       <div className="flex items-center gap-5">
-
-        <button className="relative rounded-xl p-3 transition hover:bg-gray-100">
-          <FiBell size={22} />
-          <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-red-500"></span>
+        {/* Notification Bell */}
+        <button
+          className="relative rounded p-2 text-zinc-400 hover:text-white hover:bg-[#18181B] border border-transparent hover:border-[#27272A] transition-all duration-200"
+        >
+          <FiBell size={20} />
+          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
         </button>
 
         {/* Profile Dropdown */}
         <div className="relative" ref={dropdownRef}>
-          <button 
+          <button
             onClick={() => setIsOpen(!isOpen)}
-            className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-gray-100 cursor-pointer"
+            className="flex items-center gap-3 rounded-xl p-1.5 transition-colors cursor-pointer"
+            style={{
+              background: isOpen ? "#18181B" : "transparent",
+              border: isOpen ? "1px solid #27272A" : "1px solid transparent",
+            }}
+            onMouseEnter={(e) => {
+              if (!isOpen) {
+                e.currentTarget.style.background = "#18181B";
+                e.currentTarget.style.borderColor = "#27272A";
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (!isOpen) {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.borderColor = "transparent";
+              }
+            }}
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-semibold text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-800 font-semibold text-white text-xs">
               {initials}
             </div>
 
             <div className="hidden text-left md:block">
-              <h3 className="text-sm font-semibold">
+              <h3 className="text-xs font-semibold text-white leading-tight">
                 {user?.name || "Guest"}
               </h3>
-              <p className="text-xs text-gray-500">
+              <p className="text-[10px] text-zinc-400 mt-0.5 leading-none">
                 {user?.designation || "User"}
               </p>
             </div>
 
-            <FiChevronDown className="hidden md:block" />
+            <FiChevronDown className="hidden md:block text-zinc-400" size={14} />
           </button>
 
-          {isOpen && (
-            <div className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-100 bg-white p-2 shadow-lg animate-fade-in z-50">
-              <div className="border-b border-slate-50 px-3 py-2 pb-3">
-                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Company ID</p>
-                <p className="text-sm font-bold text-blue-600 mt-0.5">{user?.companyId || "N/A"}</p>
-              </div>
-              
-              <div className="py-1">
-                <Link
-                  to={user?.role === "hr" ? "/hr/profile" : "/employee/profile"}
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 transition"
-                >
-                  <FiUser size={16} />
-                  <span>My Profile</span>
-                </Link>
-                
-                <button
-                  onClick={handleLogout}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition cursor-pointer text-left"
-                >
-                  <FiLogOut size={16} />
-                  <span>Logout</span>
-                </button>
-              </div>
-            </div>
-          )}
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -8, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.95 }}
+                transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute right-0 mt-2 w-56 rounded-2xl border p-2 shadow-2xl z-50"
+                style={{
+                  backgroundColor: "#18181B",
+                  borderColor: "#27272A",
+                }}
+              >
+                <div className="px-3 py-2 pb-3" style={{ borderBottom: "1px solid #27272A" }}>
+                  <p className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>
+                    Workspace ID
+                  </p>
+                  <p className="text-xs font-bold text-white mt-1 font-mono tracking-wider">
+                    {user?.companyId || "N/A"}
+                  </p>
+                </div>
+
+                <div className="py-1">
+                  <Link
+                    to={user?.role === "hr" ? "/hr/profile" : "/employee/profile"}
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-zinc-300 hover:bg-[#0A0A0C] hover:text-white transition duration-200"
+                  >
+                    <FiUser size={14} />
+                    <span>My Profile</span>
+                  </Link>
+
+                  <button
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-red-400 hover:bg-red-500/5 transition duration-200 cursor-pointer text-left"
+                  >
+                    <FiLogOut size={14} />
+                    <span>Logout</span>
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-
       </div>
-
     </header>
   );
 }

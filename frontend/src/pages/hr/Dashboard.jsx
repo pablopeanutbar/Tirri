@@ -1,114 +1,199 @@
 import DashboardLayout from "../../layouts/DashboardLayout";
 import { useAuth, useData } from "../../hooks";
-import { FiUsers, FiFolder, FiCheckSquare, FiTrendingUp } from "react-icons/fi";
+import { FiFolder, FiCheckSquare, FiTrendingUp } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
 function HRDashboard() {
   const { user } = useAuth();
-  const { projects, employees, tasks } = useData();
+  const { projects, tasks } = useData();
 
   // Calculations
   const activeProjectsCount = projects.length;
-  const activeEmployeesCount = employees.filter((e) => e.status === "Active").length;
-  const activeTasksCount = tasks.filter((t) => t.status !== "Completed").length;
   const completedTasksCount = tasks.filter((t) => t.status === "Completed").length;
   const completionRate = tasks.length > 0 ? Math.round((completedTasksCount / tasks.length) * 100) : 0;
 
+  // Stagger configurations (snappy transitions for active workspace feel)
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
+  };
+
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <motion.div
+        className="space-y-8"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         {/* Welcome Section */}
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
-            Welcome back, {user?.name || "Manager"}!
+        <motion.div variants={itemVariants} className="flex flex-col gap-1.5">
+          <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+            WORKSPACE CONSOLE
+          </span>
+          <h1 className="text-2xl font-bold tracking-tight text-white">
+            Welcome back, {user?.name || "Manager"}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Here's what is happening with your projects and team today.
+          <p className="text-xs text-zinc-400">
+            Real-time status updates of active developer nodes and project vectors.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Quick Analytics Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <Link to="/hr/projects" className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-xs hover:border-blue-500 hover:shadow-md transition duration-300">
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Projects</span>
-                <h3 className="mt-1 text-3xl font-extrabold text-slate-900">{activeProjectsCount}</h3>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
-                <FiFolder size={22} />
-              </div>
+        {/* Quick Analytics Cards (Cleaned up, non-clickable, 3-column format) */}
+        <motion.div
+          variants={itemVariants}
+          className="grid gap-6 sm:grid-cols-3"
+        >
+          {/* Card 1: Active Projects */}
+          <div
+            className="p-5 rounded-2xl border flex items-center justify-between"
+            style={{
+              background: "#18181B",
+              borderColor: "#27272A",
+            }}
+          >
+            <div>
+              <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>
+                Active Projects
+              </span>
+              <h3 className="mt-1 text-2xl font-bold text-white tracking-tight">
+                {activeProjectsCount}
+              </h3>
             </div>
-            <div className="mt-4 text-xs text-slate-400 font-medium">View all active campaigns</div>
-          </Link>
+            <div
+              className="flex h-9 w-9 items-center justify-center rounded border shrink-0"
+              style={{
+                background: "#0A0A0C",
+                borderColor: "#27272A",
+              }}
+            >
+              <FiFolder size={16} className="text-zinc-400" />
+            </div>
+          </div>
 
-          <Link to="/hr/employees" className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-xs hover:border-blue-500 hover:shadow-md transition duration-300">
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Team Size</span>
-                <h3 className="mt-1 text-3xl font-extrabold text-slate-900">{activeEmployeesCount}</h3>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
-                <FiUsers size={22} />
-              </div>
+          {/* Card 2: Tasks */}
+          <div
+            className="p-5 rounded-2xl border flex items-center justify-between"
+            style={{
+              background: "#18181B",
+              borderColor: "#27272A",
+            }}
+          >
+            <div>
+              <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>
+                Tasks Backlog
+              </span>
+              <h3 className="mt-1 text-2xl font-bold text-white tracking-tight">
+                {tasks.length}
+              </h3>
             </div>
-            <div className="mt-4 text-xs text-slate-400 font-medium">Manage employee directory</div>
-          </Link>
+            <div
+              className="flex h-9 w-9 items-center justify-center rounded border shrink-0"
+              style={{
+                background: "#0A0A0C",
+                borderColor: "#27272A",
+              }}
+            >
+              <FiCheckSquare size={16} className="text-zinc-400" />
+            </div>
+          </div>
 
-          <Link to="/hr/tasks" className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-xs hover:border-blue-500 hover:shadow-md transition duration-300">
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Active Tasks</span>
-                <h3 className="mt-1 text-3xl font-extrabold text-slate-900">{activeTasksCount}</h3>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
-                <FiCheckSquare size={22} />
-              </div>
+          {/* Card 3: Overall Project Completion Rate */}
+          <div
+            className="p-5 rounded-2xl border flex items-center justify-between"
+            style={{
+              background: "#18181B",
+              borderColor: "#27272A",
+            }}
+          >
+            <div>
+              <span className="font-mono-label text-[9px]" style={{ color: "#71717A" }}>
+                Overall Project Completion Rate
+              </span>
+              <h3 className="mt-1 text-2xl font-bold text-white tracking-tight font-mono">
+                {completionRate}%
+              </h3>
             </div>
-            <div className="mt-4 text-xs text-slate-400 font-medium">Assign or review task statuses</div>
-          </Link>
-
-          <Link to="/hr/reports" className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-xs hover:border-blue-500 hover:shadow-md transition duration-300">
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Task Progress</span>
-                <h3 className="mt-1 text-3xl font-extrabold text-slate-900">{completionRate}%</h3>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition duration-300">
-                <FiTrendingUp size={22} />
-              </div>
+            <div
+              className="flex h-9 w-9 items-center justify-center rounded border shrink-0"
+              style={{
+                background: "#0A0A0C",
+                borderColor: "#27272A",
+              }}
+            >
+              <FiTrendingUp size={16} className="text-emerald-450 text-emerald-400" />
             </div>
-            <div className="mt-4 text-xs text-slate-400 font-medium">Open performance reports</div>
-          </Link>
-        </div>
+          </div>
+        </motion.div>
 
         {/* Dashboard Split Sections */}
-        <div className="grid gap-6 lg:grid-cols-3">
+        <motion.div
+          variants={itemVariants}
+          className="grid gap-8 lg:grid-cols-3"
+        >
           {/* Active Projects List */}
-          <div className="lg:col-span-2 rounded-2xl border border-slate-100 bg-white p-6 shadow-xs space-y-4">
+          <div
+            className="lg:col-span-2 p-6 space-y-4"
+            style={{
+              background: "#18181B",
+              border: "1px solid #27272A",
+              borderRadius: "16px",
+            }}
+          >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900">Project Progress</h3>
-              <Link to="/hr/projects" className="text-xs font-semibold text-blue-600 hover:underline">
-                View All
+              <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+                Active Timelines
+              </span>
+              <Link
+                to="/hr/projects"
+                className="font-mono-label text-[9px] hover:text-white transition-colors link-underline"
+                style={{ color: "#A1A1AA" }}
+              >
+                View Architecture
               </Link>
             </div>
-            <div className="divide-y divide-slate-100">
+            
+            <div className="divide-y divide-[#27272A] border-t border-[#27272A]/50">
               {projects.length === 0 ? (
-                <p className="text-sm text-slate-400 py-4">No active projects found.</p>
+                <p className="text-xs text-zinc-500 py-6 italic text-center">
+                  No active projects currently synchronized.
+                </p>
               ) : (
-                projects.slice(0, 3).map((proj) => {
+                projects.map((proj) => {
                   const projTasks = tasks.filter((t) => t.projectId === proj.id);
                   const completedProjTasks = projTasks.filter((t) => t.status === "Completed").length;
                   const progress = projTasks.length > 0 ? Math.round((completedProjTasks / projTasks.length) * 100) : 0;
 
                   return (
-                    <div key={proj.id} className="py-4 first:pt-0 last:pb-0 space-y-2">
-                      <div className="flex items-center justify-between text-sm">
-                        <span className="font-semibold text-slate-800">{proj.name}</span>
-                        <span className="font-bold text-slate-700">{progress}%</span>
+                    <div key={proj.id} className="py-5 space-y-2.5">
+                      <div className="flex items-center justify-between text-xs font-semibold">
+                        <span className="text-white">{proj.name}</span>
+                        <span className="font-mono text-zinc-400">{progress}%</span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                        <div className="h-full bg-blue-600 rounded-full" style={{ width: `${progress}%` }}></div>
+                      <div className="h-1.5 w-full rounded-full bg-[#0A0A0C] border border-[#27272A]/40 overflow-hidden">
+                        <motion.div
+                          className="h-full bg-white rounded-full"
+                          initial={{ width: 0 }}
+                          animate={{ width: `${progress}%` }}
+                          transition={{ duration: 0.4, ease: "easeOut" }}
+                        />
                       </div>
                     </div>
                   );
@@ -118,26 +203,56 @@ function HRDashboard() {
           </div>
 
           {/* Recent Tasks List */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xs space-y-4">
+          <div
+            className="p-6 space-y-4"
+            style={{
+              background: "#18181B",
+              border: "1px solid #27272A",
+              borderRadius: "16px",
+            }}
+          >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900">Recent Tasks</h3>
-              <Link to="/hr/tasks" className="text-xs font-semibold text-blue-600 hover:underline">
-                View All
+              <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+                Telemetry Log
+              </span>
+              <Link
+                to="/hr/tasks"
+                className="font-mono-label text-[9px] hover:text-white transition-colors link-underline"
+                style={{ color: "#A1A1AA" }}
+              >
+                Inspect All
               </Link>
             </div>
-            <div className="space-y-3">
+            
+            <div className="space-y-2.5">
               {tasks.length === 0 ? (
-                <p className="text-sm text-slate-400 py-4">No tasks found.</p>
+                <p className="text-xs text-zinc-500 py-6 italic text-center">
+                  No task modules initialized.
+                </p>
               ) : (
                 tasks.slice(-4).reverse().map((t) => (
-                  <div key={t.id} className="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50/50 hover:bg-slate-50 transition border border-slate-100/50">
-                    <div className="space-y-0.5">
-                      <div className="text-xs font-semibold text-slate-800 line-clamp-1">{t.title}</div>
-                      <div className="text-[10px] text-slate-400 font-medium">Due: {t.deadline}</div>
+                  <div
+                    key={t.id}
+                    className="flex items-center justify-between gap-3 p-3 rounded-lg border transition-colors hover:border-zinc-700"
+                    style={{
+                      background: "#0A0A0C",
+                      borderColor: "#27272A",
+                    }}
+                  >
+                    <div className="space-y-1 truncate pr-2">
+                      <div className="text-xs font-medium text-white truncate">{t.title}</div>
+                      <div className="text-[9px] text-zinc-500 font-mono">DUE: {t.deadline}</div>
                     </div>
-                    <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                      t.status === "Completed" ? "bg-emerald-50 text-emerald-700" : t.status === "In Progress" ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-600"
-                    }`}>
+                    
+                    <span
+                      className={`inline-block rounded px-2 py-0.5 text-[9px] font-bold font-mono uppercase tracking-wider ${
+                        t.status === "Completed"
+                          ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                          : t.status === "In Progress"
+                          ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
+                          : "bg-zinc-800 text-zinc-400 border border-zinc-700"
+                      }`}
+                    >
                       {t.status}
                     </span>
                   </div>
@@ -145,8 +260,8 @@ function HRDashboard() {
               )}
             </div>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </DashboardLayout>
   );
 }

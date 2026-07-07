@@ -8,39 +8,37 @@ function Input({
   ...props
 }) {
   return (
-    <div className="space-y-1 w-full">
-
+    <div className="space-y-1.5 w-full">
       {label && (
-        <label className="text-xs font-semibold text-slate-600">
+        <label className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
           {label}
         </label>
       )}
 
       <div className="relative flex items-center w-full">
         {leftIcon && (
-          <span className="absolute left-3.5 text-slate-400 select-none">
+          <span className="absolute left-3.5 text-zinc-500 select-none">
             {leftIcon}
           </span>
         )}
         <input
           {...props}
           className={clsx(
-              "w-full rounded-xl border py-2.5 outline-none transition-all duration-300 ease-out text-sm",
+              "w-full rounded-xl border py-2.5 text-white placeholder-zinc-500 outline-none transition-all duration-200 text-sm",
               leftIcon ? "pl-10 pr-4" : "px-4",
               error 
-                ? "border-red-400 bg-red-50/10 focus:border-red-500 focus:ring-4 focus:ring-red-100" 
-                : "border-slate-200 bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-100/80 shadow-xs",
+                ? "border-red-500/30 bg-red-500/5 focus:border-red-500" 
+                : "border-[#27272A] bg-[#0A0A0C] focus:border-zinc-400",
               className
           )}
         />
       </div>
 
       {error && (
-        <p className="text-sm text-red-500">
+        <p className="text-xs text-red-400 mt-1">
           {error}
         </p>
       )}
-
     </div>
   );
 }

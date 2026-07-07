@@ -5,6 +5,9 @@ import { FiPlus, FiSearch, FiEdit2, FiTrash2, FiX } from "react-icons/fi";
 import { FaCopy, FaCheck } from "react-icons/fa";
 import Button from "../../components/ui/Buttons/Button";
 import Input from "../../components/ui/Input/Input";
+import StatusBadge from "../../components/ui/StatusBadge";
+import Select from "../../components/ui/Select/Select";
+import { motion } from "framer-motion";
 
 function HREmployees() {
   const { employees, addEmployee, updateEmployee, deleteEmployee } = useData();
@@ -25,6 +28,28 @@ function HREmployees() {
   const [department, setDepartment] = useState("");
   const [status, setStatus] = useState("Active");
   const [formError, setFormError] = useState("");
+
+  // Animation stagger configurations
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
+  };
 
   const handleOpenAddModal = () => {
     setEditingEmployee(null);
@@ -136,24 +161,32 @@ function HREmployees() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <motion.div
+        className="space-y-8"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         {/* Top Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Employees</h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <span className="font-mono-label text-[10px]" style={{ color: "#71717A" }}>
+              TEAM DIRECTORY CONSOLE
+            </span>
+            <h1 className="text-2xl font-bold tracking-tight text-white mt-1">Employees</h1>
+            <p className="text-xs text-zinc-400 mt-1">
               Manage team members, roles, departments and their status.
             </p>
           </div>
           <Button onClick={handleOpenAddModal} className="cursor-pointer">
             <FiPlus className="mr-2" /> Add Employee
           </Button>
-        </div>
+        </motion.div>
 
         {/* Search and Filters Bar */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <motion.div variants={itemVariants} className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="relative flex-1 max-w-md">
-            <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+            <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
               <FiSearch />
             </span>
             <input
@@ -161,20 +194,34 @@ function HREmployees() {
               placeholder="Search by name, email, role or department..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-xl border border-[#27272A] bg-[#18181B] py-2.5 pl-10 pr-4 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-zinc-400"
             />
           </div>
-          <div className="text-sm font-medium text-slate-500 bg-slate-100 py-2 px-4 rounded-xl">
-            Total Employees: {filteredEmployees.length}
+          <div
+            className="text-xs font-semibold tracking-wide font-mono px-4 py-2.5 rounded-xl border"
+            style={{ color: "#A1A1AA", background: "#18181B", borderColor: "#27272A" }}
+          >
+            ACTIVE NODES: {filteredEmployees.length}
           </div>
-        </div>
+        </motion.div>
 
         {/* Employees Table Card */}
-        <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
+        <motion.div
+          variants={itemVariants}
+          className="overflow-hidden rounded-2xl border"
+          style={{ background: "#18181B", borderColor: "#27272A" }}
+        >
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/75 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <tr
+                  className="text-xs font-semibold uppercase tracking-wider border-b font-mono"
+                  style={{
+                    backgroundColor: "#0A0A0C",
+                    borderColor: "#27272A",
+                    color: "#71717A",
+                  }}
+                >
                   <th className="px-6 py-4">Employee</th>
                   <th className="px-6 py-4">Designation</th>
                   <th className="px-6 py-4">Department</th>
@@ -182,11 +229,11 @@ function HREmployees() {
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm text-slate-600">
+              <tbody className="divide-y divide-[#27272A]/50 text-sm text-zinc-300">
                 {filteredEmployees.length === 0 ? (
                   <tr>
-                    <td colSpan="5" className="px-6 py-10 text-center text-slate-400">
-                      No employees found.
+                    <td colSpan="5" className="px-6 py-12 text-center text-zinc-500 italic">
+                      No employee nodes currently initialized.
                     </td>
                   </tr>
                 ) : (
@@ -199,51 +246,48 @@ function HREmployees() {
                       .slice(0, 2);
 
                     return (
-                      <tr key={emp.id} className="hover:bg-slate-50/50 transition">
+                      <tr
+                        key={emp.id}
+                        className="transition-colors duration-150 hover:bg-[#0A0A0C]/50"
+                      >
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 font-semibold text-blue-600">
+                            <div
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded font-semibold text-xs border"
+                              style={{
+                                background: "#0A0A0C",
+                                borderColor: "#27272A",
+                                color: "#FFFFFF",
+                              }}
+                            >
                               {initials}
                             </div>
                             <div>
-                              <div className="font-semibold text-slate-900">{emp.name}</div>
-                              <div className="text-xs text-slate-400">{emp.email}</div>
+                              <div className="font-semibold text-white text-xs">{emp.name}</div>
+                              <div className="text-[10px] text-zinc-500 mt-0.5">{emp.email}</div>
                             </div>
                           </div>
                         </td>
-                        <td className="px-6 py-4 text-slate-700">{emp.designation}</td>
-                        <td className="px-6 py-4 text-slate-700">{emp.department}</td>
+                        <td className="px-6 py-4 text-zinc-300 text-xs">{emp.designation}</td>
+                        <td className="px-6 py-4 text-zinc-300 text-xs">{emp.department}</td>
                         <td className="px-6 py-4">
-                          <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
-                              emp.status === "Active"
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-100"
-                                : "bg-slate-50 text-slate-600 border border-slate-100"
-                            }`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                emp.status === "Active" ? "bg-emerald-600" : "bg-slate-400"
-                              }`}
-                            ></span>
-                            {emp.status || "Active"}
-                          </span>
+                          <StatusBadge type="status" value={emp.status || "Active"} />
                         </td>
                         <td className="px-6 py-4 text-right">
-                          <div className="flex items-center justify-end gap-2">
+                          <div className="flex items-center justify-end gap-1.5">
                             <button
                               onClick={() => handleOpenEditModal(emp)}
-                              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer"
+                              className="rounded p-1.5 text-zinc-400 hover:bg-[#0A0A0C] hover:text-white border border-transparent hover:border-[#27272A] transition cursor-pointer"
                               title="Edit Employee"
                             >
-                              <FiEdit2 size={16} />
+                              <FiEdit2 size={13} />
                             </button>
                             <button
                               onClick={() => handleDelete(emp.id, emp.name)}
-                              className="rounded-lg p-1.5 text-red-500 hover:bg-red-50 transition cursor-pointer"
+                              className="rounded p-1.5 text-red-400 hover:bg-red-500/5 border border-transparent hover:border-red-500/10 transition cursor-pointer"
                               title="Delete Employee"
                             >
-                              <FiTrash2 size={16} />
+                              <FiTrash2 size={13} />
                             </button>
                           </div>
                         </td>
@@ -254,27 +298,33 @@ function HREmployees() {
               </tbody>
             </table>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* Add/Edit Employee Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-slate-100">
-            <div className="flex items-center justify-between border-b pb-4">
-              <h3 className="text-xl font-bold text-slate-900">
-                {editingEmployee ? "Edit Employee" : "Add New Employee"}
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <div
+            className="w-full max-w-md rounded-2xl p-6 shadow-2xl border"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div className="flex items-center justify-between pb-4" style={{ borderBottom: "1px solid #27272A" }}>
+              <h3 className="text-lg font-bold text-white">
+                {editingEmployee ? "Edit Employee Node" : "Initialize New Employee"}
               </h3>
               <button
                 onClick={handleCloseModal}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-950 transition cursor-pointer"
+                className="rounded p-1.5 text-zinc-400 hover:bg-[#0A0A0C] hover:text-white border border-transparent hover:border-[#27272A] transition cursor-pointer"
               >
-                <FiX size={20} />
+                <FiX size={18} />
               </button>
             </div>
 
             {formError && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-xs text-red-600 border border-red-100">
+              <div
+                className="mt-4 rounded p-3 text-xs border"
+                style={{ color: "#ef4444", background: "rgba(239, 68, 68, 0.05)", borderColor: "rgba(239, 68, 68, 0.2)" }}
+              >
                 {formError}
               </div>
             )}
@@ -308,53 +358,43 @@ function HREmployees() {
                 required
               />
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Department *</label>
-                <select
-                  value={department}
-                  onChange={(e) => setDepartment(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
-                  required
-                >
-                  <option value="">Select Department</option>
-                  <option value="Engineering">Engineering</option>
-                  <option value="Design">Design</option>
-                  <option value="Marketing">Marketing</option>
-                  <option value="Product">Product</option>
-                  <option value="Quality Assurance">Quality Assurance</option>
-                  <option value="Operations">Operations</option>
-                  <option value="Human Resources">Human Resources</option>
-                </select>
-              </div>
+              {/* Department Custom Dropdown */}
+              <Select
+                label="DEPARTMENT *"
+                value={department}
+                onChange={setDepartment}
+                options={[
+                  { value: "Engineering", label: "Engineering" },
+                  { value: "Design", label: "Design" },
+                  { value: "Marketing", label: "Marketing" },
+                  { value: "Product", label: "Product" },
+                  { value: "Quality Assurance", label: "Quality Assurance" },
+                  { value: "Operations", label: "Operations" },
+                  { value: "Human Resources", label: "Human Resources" },
+                ]}
+                placeholder="Select Department"
+              />
 
+              {/* Status Custom Dropdown */}
               {editingEmployee && (
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">Status</label>
-                  <select
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
-                  >
-                    <option value="Active">Active</option>
-                    <option value="Inactive">Inactive</option>
-                  </select>
-                </div>
+                <Select
+                  label="STATUS"
+                  value={status}
+                  onChange={setStatus}
+                  options={[
+                    { value: "Active", label: "Active" },
+                    { value: "Inactive", label: "Inactive" },
+                  ]}
+                />
               )}
 
-              <div className="mt-6 flex justify-end gap-3 border-t pt-4">
-                <button
-                  type="button"
-                  onClick={handleCloseModal}
-                  className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer"
-                >
+              <div className="mt-6 flex justify-end gap-3 pt-4" style={{ borderTop: "1px solid #27272A" }}>
+                <Button variant="outline" onClick={handleCloseModal}>
                   Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 shadow-sm transition cursor-pointer"
-                >
+                </Button>
+                <Button type="submit">
                   {editingEmployee ? "Save Changes" : "Create Account"}
-                </button>
+                </Button>
               </div>
             </form>
           </div>
@@ -363,78 +403,77 @@ function HREmployees() {
 
       {/* Employee Credentials Modal */}
       {showCredentials && newCredentials && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl border border-slate-100">
-
-            <div className="text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50">
-                <span className="text-2xl">🔑</span>
-              </div>
-              <h3 className="mt-4 text-xl font-bold text-slate-900">
-                Employee Created!
-              </h3>
-              <p className="mt-2 text-sm text-slate-500">
-                Share these login credentials with <span className="font-semibold text-slate-700">{newCredentials.name}</span>
-              </p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <div
+            className="w-full max-w-sm rounded-2xl p-8 text-center border"
+            style={{ background: "#18181B", borderColor: "#27272A" }}
+          >
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 mb-4">
+              <span className="text-xl">🔑</span>
             </div>
+            <h3 className="text-lg font-bold text-white mb-2">
+              Node Credentials Created
+            </h3>
+            <p className="text-xs leading-relaxed mb-6" style={{ color: "#A1A1AA" }}>
+              Share these core login credentials with <span className="font-semibold text-white">{newCredentials.name}</span> to allow login synchronization.
+            </p>
 
-            <div className="mt-6 space-y-3">
+            <div className="space-y-3">
               {/* Email */}
-              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Email</p>
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="text-sm font-medium text-slate-800">{newCredentials.email}</span>
+              <div className="p-3 border rounded-xl bg-[#0A0A0C]" style={{ borderColor: "#27272A" }}>
+                <p className="font-mono-label mb-1" style={{ color: "#71717A", fontSize: "9px" }}>EMAIL</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-white">{newCredentials.email}</span>
                   <button
                     onClick={() => handleCopy(newCredentials.email, "email")}
-                    className="rounded-md p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 transition cursor-pointer"
+                    className="rounded p-1.5 text-zinc-400 hover:bg-[#18181B] hover:text-white transition cursor-pointer"
                   >
-                    {copiedField === "email" ? <FaCheck size={12} className="text-emerald-500" /> : <FaCopy size={12} />}
+                    {copiedField === "email" ? <FaCheck size={12} className="text-emerald-450 text-emerald-400" /> : <FaCopy size={12} />}
                   </button>
                 </div>
               </div>
 
               {/* Password */}
-              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Password</p>
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="text-sm font-bold text-blue-600 tracking-wide font-mono">{newCredentials.password}</span>
+              <div className="p-3 border rounded-xl bg-[#0A0A0C]" style={{ borderColor: "#27272A" }}>
+                <p className="font-mono-label mb-1" style={{ color: "#71717A", fontSize: "9px" }}>PASSWORD</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-white tracking-wide font-mono">{newCredentials.password}</span>
                   <button
                     onClick={() => handleCopy(newCredentials.password, "password")}
-                    className="rounded-md p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 transition cursor-pointer"
+                    className="rounded p-1.5 text-zinc-400 hover:bg-[#18181B] hover:text-white transition cursor-pointer"
                   >
-                    {copiedField === "password" ? <FaCheck size={12} className="text-emerald-500" /> : <FaCopy size={12} />}
+                    {copiedField === "password" ? <FaCheck size={12} className="text-emerald-450 text-emerald-400" /> : <FaCopy size={12} />}
                   </button>
                 </div>
               </div>
 
               {/* Company ID */}
-              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-                <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Company ID</p>
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="text-sm font-bold text-blue-600 tracking-wider">{newCredentials.companyId}</span>
+              <div className="p-3 border rounded-xl bg-[#0A0A0C]" style={{ borderColor: "#27272A" }}>
+                <p className="font-mono-label mb-1" style={{ color: "#71717A", fontSize: "9px" }}>WORKSPACE KEY</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-white tracking-wider font-mono">{newCredentials.companyId}</span>
                   <button
                     onClick={() => handleCopy(newCredentials.companyId, "companyId")}
-                    className="rounded-md p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 transition cursor-pointer"
+                    className="rounded p-1.5 text-zinc-400 hover:bg-[#18181B] hover:text-white transition cursor-pointer"
                   >
-                    {copiedField === "companyId" ? <FaCheck size={12} className="text-emerald-500" /> : <FaCopy size={12} />}
+                    {copiedField === "companyId" ? <FaCheck size={12} className="text-emerald-450 text-emerald-400" /> : <FaCopy size={12} />}
                   </button>
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 rounded-lg bg-amber-50 border border-amber-100 p-3">
-              <p className="text-xs text-amber-700">
-                ⚠️ Save these credentials now. The password cannot be recovered later.
+            <div
+              className="mt-5 p-3 border rounded text-left"
+              style={{ color: "#eab308", background: "rgba(234, 179, 8, 0.05)", borderColor: "rgba(234, 179, 8, 0.2)" }}
+            >
+              <p className="text-[10px] leading-relaxed">
+                ⚠️ Save credentials now. Password vector is only generated once.
               </p>
             </div>
 
-            <button
-              onClick={handleCloseCredentials}
-              className="mt-6 w-full rounded-xl bg-blue-600 p-3 text-white font-medium hover:bg-blue-700 transition cursor-pointer"
-            >
+            <Button onClick={handleCloseCredentials} className="w-full mt-6">
               Done
-            </button>
-
+            </Button>
           </div>
         </div>
       )}

@@ -1,31 +1,42 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import Button from "../../ui/Buttons/Button";
 
+/* ------------------------------------------------------------------ */
+/*  Action Card — "Create", "Manage", "Track"                         */
+/* ------------------------------------------------------------------ */
+function ActionCard({ title, description, delay = 0 }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
+      className="flex flex-col items-center px-6 py-5 text-center"
+      style={{
+        background: "#18181B",
+        border: "1px solid #27272A",
+        borderRadius: "16px",
+      }}
+    >
+      <span
+        className="text-lg font-semibold tracking-tight"
+        style={{ color: "#FFFFFF" }}
+      >
+        {title}
+      </span>
+      <span
+        className="mt-1.5 text-xs leading-relaxed"
+        style={{ color: "#71717A" }}
+      >
+        {description}
+      </span>
+    </motion.div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Hero Section                                                       */
+/* ------------------------------------------------------------------ */
 function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1], // Premium easeOutExpo
-      },
-    },
-  };
-
   const handleAnchorClick = (e, targetId) => {
     e.preventDefault();
     const element = document.querySelector(targetId);
@@ -37,62 +48,116 @@ function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden px-8 py-24 lg:py-32">
-      <div className="absolute inset-0 -z-10 bg-white bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-60"></div>
-      
-      {/* Subtle ambient light source */}
-      <div className="absolute top-[-10%] left-[50%] -translate-x-[50%] -z-10 h-[350px] w-[500px] rounded-full bg-blue-400/10 blur-[100px]"></div>
+    <section className="relative overflow-hidden" style={{ minHeight: "92vh" }}>
+      {/* Subtle radial gradient overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(24, 24, 27, 0.15) 0%, transparent 70%)",
+          zIndex: 1,
+        }}
+      />
 
-      <div className="mx-auto max-w-7xl">
-        <motion.div
-          className="text-center"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-
+      {/* Content */}
+      <div
+        className="relative flex flex-col items-center justify-center text-center px-6"
+        style={{ zIndex: 2, minHeight: "92vh", paddingTop: "80px", paddingBottom: "80px" }}
+      >
+        <div className="max-w-[800px] mx-auto">
+          {/* Display heading with clip-path mask reveal */}
           <motion.h1
-            className="text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight sm:text-6xl"
-            variants={itemVariants}
+            className="display-lg"
+            style={{ color: "#FFFFFF" }}
+            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
-            Manage Projects
+            Synthesize your projects
             <br />
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              Without The Chaos
-            </span>
+            into clear strategic vectors.
           </motion.h1>
 
+          {/* Body text */}
           <motion.p
-            className="mx-auto mt-6 max-w-2xl text-lg text-slate-500 leading-relaxed"
-            variants={itemVariants}
+            className="mt-6 mx-auto text-base sm:text-lg leading-relaxed"
+            style={{ color: "#A1A1AA", maxWidth: "560px" }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
           >
-            tiRRi helps HR manage employees, assign work, track project progress,
-            and keep every team aligned from one simple, unified dashboard.
+            tiRRi captures ambient telemetry from across your workspace and deploys
+            adaptive models to coordinate teams, optimize sprints, and track milestones
+            in real time.
           </motion.p>
 
+          {/* CTA Buttons */}
           <motion.div
-            className="mt-10 flex flex-wrap justify-center gap-4"
-            variants={itemVariants}
+            className="mt-10 flex flex-wrap justify-center gap-3"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
           >
-            <Link to="/signup">
-              <Button size="lg" className="shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 hover:scale-[1.02] transition-transform duration-200">
-                Get Started
-              </Button>
+            <Link
+              to="/signup"
+              className="inline-flex items-center gap-2 px-7 py-3 text-sm font-semibold transition-all duration-200 hover:opacity-90"
+              style={{
+                background: "#FFFFFF",
+                color: "#0A0A0C",
+                borderRadius: "8px",
+              }}
+            >
+              Get Started
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="mt-px">
+                <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </Link>
-
-            <a 
+            <a
               href="#features"
               onClick={(e) => handleAnchorClick(e, "#features")}
+              className="inline-flex items-center px-7 py-3 text-sm font-medium transition-all duration-200"
+              style={{
+                color: "#A1A1AA",
+                border: "1px solid #27272A",
+                borderRadius: "8px",
+                background: "transparent",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = "#3f3f46";
+                e.currentTarget.style.color = "#FFFFFF";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "#27272A";
+                e.currentTarget.style.color = "#A1A1AA";
+              }}
             >
-              <Button
-                variant="outline"
-                size="lg"
-                className="hover:scale-[1.02] transition-transform duration-200"
-              >
-                Learn More
-              </Button>
+              View Architecture
             </a>
           </motion.div>
+        </div>
+
+        {/* Action Cards — Create / Manage / Track */}
+        <motion.div
+          className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-[680px]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+        >
+          <ActionCard
+            title="Create"
+            description="Initialize workspaces and define project scopes"
+            delay={0.75}
+          />
+          <ActionCard
+            title="Manage"
+            description="Assign teams, set milestones, orchestrate tasks"
+            delay={0.85}
+          />
+          <ActionCard
+            title="Track"
+            description="Monitor progress, velocity, and completion in real time"
+            delay={0.95}
+          />
         </motion.div>
       </div>
     </section>

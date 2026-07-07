@@ -7,29 +7,31 @@ function Button({
   type = "button",
   disabled = false,
   onClick,
+  className = "",
 }) {
   const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 text-sm";
+  
   const variants = {
     primary:
-      "bg-blue-600 text-white hover:bg-blue-700",
+      "bg-white text-[#0A0A0C] hover:bg-zinc-200",
 
     secondary:
-      "bg-slate-900 text-white hover:bg-slate-800",
+      "bg-[#18181B] text-white border border-[#27272A] hover:border-zinc-500",
 
     outline:
-      "border border-gray-300 bg-white hover:bg-gray-100",
+      "border border-[#27272A] bg-transparent text-zinc-400 hover:text-white hover:bg-[#18181B] hover:border-zinc-600",
 
     danger:
-      "bg-red-600 text-white hover:bg-red-700",
+      "bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20",
   };
 
   const sizes = {
-    sm: "px-3 py-2 text-sm",
+    sm: "px-3.5 py-1.5 text-xs",
 
     md: "px-5 py-2.5",
 
-    lg: "px-6 py-3 text-lg",
+    lg: "px-6 py-3 text-base",
   };
 
   return (
@@ -40,7 +42,8 @@ function Button({
       className={clsx(
         baseClasses,
         variants[variant],
-        sizes[size]
+        sizes[size],
+        className
       )}
     >
       {children}

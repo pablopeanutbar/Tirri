@@ -1,9 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { FaEye, FaEyeSlash, FaCopy, FaCheck } from "react-icons/fa";
-import { FiHome, FiUsers, FiCheckSquare, FiTrendingUp } from "react-icons/fi";
 import { motion } from "framer-motion";
-import Input from "../../components/ui/Input";
+import MainLayout from "../../layouts/MainLayout";
 import { useAuth } from "../../hooks";
 
 function Signup() {
@@ -21,26 +20,6 @@ function Signup() {
   const [copied, setCopied] = useState(false);
   const { signup } = useAuth();
   const navigate = useNavigate();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.5, ease: "easeOut" },
-    },
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -92,224 +71,261 @@ function Signup() {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2 overflow-hidden bg-gray-50">
-
-      {/* Left Side — Branded Panel */}
-      <div className="relative hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-16 text-white lg:flex lg:flex-col lg:items-center lg:justify-center overflow-hidden">
-        {/* Ambient background glows */}
-        <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-white/5 blur-[80px] translate-x-20 -translate-y-20"></div>
-        <div className="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-blue-500/10 blur-[100px] -translate-x-20 translate-y-20"></div>
-
+    <MainLayout>
+      <div className="flex min-h-[85vh] items-center justify-center px-6 py-16">
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="max-w-md space-y-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full max-w-[500px] rounded-2xl p-8"
+          style={{
+            background: "#18181B",
+            border: "1px solid #27272A",
+          }}
         >
-          <motion.div variants={itemVariants} className="space-y-4">
-            <h1 className="text-5xl font-extrabold tracking-tight leading-tight">
-              Build Your Team
-            </h1>
-            <p className="text-lg text-blue-100/90 leading-relaxed font-medium">
-              Create your company workspace and start managing your team effortlessly.
-            </p>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="mt-12 space-y-6">
-            <div className="flex items-center gap-4 group">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur-md border border-white/10 group-hover:scale-110 transition duration-300">
-                <FiHome size={20} />
-              </div>
-              <div className="font-semibold text-base tracking-wide text-slate-100">Create Your Company Workspace</div>
-            </div>
-
-            <div className="flex items-center gap-4 group">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur-md border border-white/10 group-hover:scale-110 transition duration-300">
-                <FiUsers size={20} />
-              </div>
-              <div className="font-semibold text-base tracking-wide text-slate-100">Add & Manage Employees</div>
-            </div>
-
-            <div className="flex items-center gap-4 group">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur-md border border-white/10 group-hover:scale-110 transition duration-300">
-                <FiCheckSquare size={20} />
-              </div>
-              <div className="font-semibold text-base tracking-wide text-slate-100">Assign Projects & Tasks</div>
-            </div>
-
-            <div className="flex items-center gap-4 group">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur-md border border-white/10 group-hover:scale-110 transition duration-300">
-                <FiTrendingUp size={20} />
-              </div>
-              <div className="font-semibold text-base tracking-wide text-slate-100">Track Team Progress</div>
-            </div>
-          </motion.div>
-        </motion.div>
-      </div>
-
-      {/* Right Side — Signup Form */}
-      <div className="flex items-center justify-center bg-gray-50 px-4 py-4 min-h-screen">
-        <div className="w-full max-w-lg rounded-2xl bg-white p-6 md:p-7 shadow-md border border-slate-100/50">
-          <div className="text-center sm:text-left">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-800">
-              Create a Workspace
+          {/* Form Header */}
+          <div className="text-center mb-8">
+           
+            <h2 className="text-2xl font-bold tracking-tight text-white mb-2">
+              Create Workspace
             </h2>
-            <p className="mt-0.5 text-sm text-gray-500">
-              Set up your company workspace on tiRRi
+            <p className="text-xs" style={{ color: "#A1A1AA" }}>
+              Setup your company workspace on tiRRi.
             </p>
           </div>
 
           {error && (
-            <div className="mt-2.5 rounded-lg bg-red-50 p-2.5 text-xs text-red-600 border border-red-100">
+            <div
+              className="mb-6 rounded p-3.5 text-xs border"
+              style={{
+                color: "#ef4444",
+                background: "rgba(239, 68, 68, 0.05)",
+                borderColor: "rgba(239, 68, 68, 0.2)",
+              }}
+            >
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Input
-                label="HR Name"
-                type="text"
-                placeholder="Full name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-              <Input
-                label="Email"
-                type="email"
-                placeholder="Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Input
-                label="Company Name"
-                type="text"
-                placeholder="Company name"
-                value={companyName}
-                onChange={(e) => setCompanyName(e.target.value)}
-              />
-              <Input
-                label="Company ID"
-                type="text"
-                placeholder="Unique ID (e.g. ACME)"
-                value={companyId}
-                onChange={(e) => setCompanyId(e.target.value.toUpperCase())}
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="relative">
-                <Input
-                  label="Password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* HR Name and Email */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="font-mono-label" style={{ color: "#71717A", fontSize: "10px" }}>
+                  HR MANAGER NAME
+                </label>
+                <input
+                  type="text"
+                  placeholder="ENTER YOUR NAME"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="w-full px-4 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 bottom-3 text-slate-400 hover:text-slate-600 cursor-pointer"
-                >
-                  {showPassword ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
-                </button>
               </div>
 
-              <div className="relative">
-                <Input
-                  label="Confirm Password"
-                  type={showConfirmPassword ? "text" : "password"}
-                  placeholder="Confirm password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
+              <div className="space-y-1.5">
+                <label className="font-mono-label" style={{ color: "#71717A", fontSize: "10px" }}>
+                  EMAIL ADDRESS
+                </label>
+                <input
+                  type="email"
+                  placeholder="ENTER EMAIL"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full px-4 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 bottom-3 text-slate-400 hover:text-slate-600 cursor-pointer"
-                >
-                  {showConfirmPassword ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
-                </button>
               </div>
             </div>
 
+            {/* Company Name and ID */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="font-mono-label" style={{ color: "#71717A", fontSize: "10px" }}>
+                  COMPANY NAME
+                </label>
+                <input
+                  type="text"
+                  placeholder="ENTER COMPANY NAME"
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
+                  required
+                  className="w-full px-4 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="font-mono-label" style={{ color: "#71717A", fontSize: "10px" }}>
+                  COMPANY ID
+                </label>
+                <input
+                  type="text"
+                  placeholder="ENTER COMPANY ID"
+                  value={companyId}
+                  onChange={(e) => setCompanyId(e.target.value.toUpperCase())}
+                  required
+                  className="w-full px-4 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors font-mono tracking-wider"
+                />
+              </div>
+            </div>
+
+            {/* Password and Confirm Password */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5 relative">
+                <label className="font-mono-label" style={{ color: "#71717A", fontSize: "10px" }}>
+                  ENTER PASSWORD
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    className="w-full pl-4 pr-10 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
+                    style={{ color: "#71717A" }}
+                  >
+                    {showPassword ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-1.5 relative">
+                <label className="font-mono-label" style={{ color: "#71717A", fontSize: "10px" }}>
+                  CONFIRM PASSWORD
+                </label>
+                <div className="relative">
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    placeholder="••••••••"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    required
+                    className="w-full pl-4 pr-10 py-2.5 bg-[#0A0A0C] border border-[#27272A] rounded text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
+                    style={{ color: "#71717A" }}
+                  >
+                    {showConfirmPassword ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Submit Button */}
             <button
               type="submit"
-              className="w-full rounded-xl bg-blue-600 py-2.5 text-white font-medium hover:bg-blue-700 transition cursor-pointer text-sm mt-1"
+              className="w-full py-3 text-sm font-semibold transition-all duration-200 hover:opacity-90 cursor-pointer mt-4"
+              style={{
+                background: "#FFFFFF",
+                color: "#0A0A0C",
+                borderRadius: "8px",
+              }}
             >
-              Create Workspace
+              Initialize Workspace
             </button>
           </form>
 
-          <p className="mt-3.5 text-center text-xs text-gray-500">
-            Already have an account?{" "}
+          {/* Links */}
+          <div className="mt-8 space-y-3 text-center text-xs">
+            <p style={{ color: "#A1A1AA" }}>
+              Already registered?{" "}
+              <Link
+                to="/login"
+                className="font-semibold transition-colors duration-200"
+                style={{ color: "#FFFFFF" }}
+                onMouseEnter={(e) => (e.target.style.color = "#A1A1AA")}
+                onMouseLeave={(e) => (e.target.style.color = "#FFFFFF")}
+              >
+                Login
+              </Link>
+            </p>
             <Link
-              to="/login"
-              className="text-blue-600 font-semibold hover:underline"
+              to="/"
+              className="block font-mono-label"
+              style={{ color: "#71717A", fontSize: "10px" }}
+              onMouseEnter={(e) => (e.target.style.color = "#FFFFFF")}
+              onMouseLeave={(e) => (e.target.style.color = "#71717A")}
             >
-              Login
+              ← RETURN TO INTERFACE
             </Link>
-          </p>
-
-          <Link
-            to="/"
-            className="mt-2 block text-center text-blue-600 text-xs font-semibold hover:underline"
-          >
-            ← Back to Home
-          </Link>
-        </div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Success Modal — Show Company ID */}
+      {/* Success Modal */}
       {successModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl border border-slate-100 text-center">
-
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50">
-              <span className="text-3xl">✅</span>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="w-full max-w-sm rounded-2xl p-8 text-center"
+            style={{
+              background: "#18181B",
+              border: "1px solid #27272A",
+            }}
+          >
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 mb-4">
+              <span className="text-xl">✓</span>
             </div>
 
-            <h3 className="mt-4 text-xl font-bold text-slate-900">
-              Workspace Created!
+            <h3 className="text-xl font-bold text-white mb-2">
+              Workspace Initialized
             </h3>
 
-            <p className="mt-2 text-sm text-slate-500">
-              Your company workspace has been set up. Share the Company ID below with your employees so they can log in.
+            <p className="text-xs leading-relaxed mb-6" style={{ color: "#A1A1AA" }}>
+              Your enterprise workspace config is complete. Share the Workspace Key below with your team nodes to sync client terminals.
             </p>
 
-            <div className="mt-6 rounded-xl bg-slate-50 border border-slate-200 p-4">
-              <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
-                Company ID
+            <div
+              className="p-4 border mb-6"
+              style={{
+                background: "#0A0A0C",
+                borderColor: "#27272A",
+                borderRadius: "12px",
+              }}
+            >
+              <p className="font-mono-label mb-2" style={{ color: "#71717A", fontSize: "10px" }}>
+                WORKSPACE KEY
               </p>
-              <div className="mt-2 flex items-center justify-center gap-2">
-                <span className="text-2xl font-bold text-blue-600 tracking-wider">
+              <div className="flex items-center justify-center gap-2">
+                <span className="text-2xl font-bold tracking-widest text-white font-mono">
                   {createdCompanyId}
                 </span>
                 <button
                   onClick={handleCopyCompanyId}
-                  className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
-                  title="Copy Company ID"
+                  className="rounded p-2 text-slate-400 hover:bg-[#18181B] hover:text-white transition cursor-pointer"
+                  title="Copy Key"
                 >
-                  {copied ? <FaCheck className="text-emerald-500" /> : <FaCopy />}
+                  {copied ? <FaCheck className="text-emerald-400" /> : <FaCopy />}
                 </button>
               </div>
             </div>
 
             <button
               onClick={handleContinue}
-              className="mt-6 w-full rounded-xl bg-blue-600 p-3 text-white font-medium hover:bg-blue-700 transition cursor-pointer"
+              className="w-full py-3 text-sm font-semibold transition-all duration-200 hover:opacity-90 cursor-pointer"
+              style={{
+                background: "#FFFFFF",
+                color: "#0A0A0C",
+                borderRadius: "8px",
+              }}
             >
               Go to Dashboard →
             </button>
-
-          </div>
+          </motion.div>
         </div>
       )}
-
-    </div>
+    </MainLayout>
   );
 }
 
