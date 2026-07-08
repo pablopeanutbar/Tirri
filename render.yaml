@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tirri-backend-api
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGO_URL
+        sync: false # User will input their Atlas database URL in Render UI
+      - key: JWT_SECRET
+        generateValue: true # Render will automatically generate a secure random string
+      - key: JWT_EXPIRES_IN
+        value: 7d

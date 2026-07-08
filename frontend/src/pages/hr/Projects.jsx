@@ -82,7 +82,7 @@ function HRProjects() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setFormError("");
 
@@ -100,18 +100,26 @@ function HRProjects() {
       assignedEmployees,
     };
 
+    let res;
     if (editingProject) {
-      updateProject(editingProject.id, projectData);
+      res = await updateProject(editingProject.id, projectData);
     } else {
-      addProject(projectData);
+      res = await addProject(projectData);
     }
 
-    handleCloseModal();
+    if (res && !res.success) {
+      setFormError(res.message);
+    } else {
+      handleCloseModal();
+    }
   };
 
-  const handleDelete = (id, projName) => {
+  const handleDelete = async (id, projName) => {
     if (window.confirm(`Are you sure you want to delete project "${projName}"? This will also delete all associated tasks.`)) {
-      deleteProject(id);
+      const res = await deleteProject(id);
+      if (res && !res.success) {
+        alert(res.message);
+      }
     }
   };
 

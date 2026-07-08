@@ -21,7 +21,7 @@ function Signup() {
   const { signup } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
@@ -50,7 +50,7 @@ function Signup() {
       return;
     }
 
-    const res = signup(name, email, companyName, companyId, password);
+    const res = await signup(name, email, companyName, companyId, password);
     if (res.success) {
       setCreatedCompanyId(res.companyId);
       setSuccessModal(true);

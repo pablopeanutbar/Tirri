@@ -77,7 +77,7 @@ function HRTasks() {
     setEditingTask(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setFormError("");
 
@@ -96,18 +96,26 @@ function HRTasks() {
       status,
     };
 
+    let res;
     if (editingTask) {
-      updateTask(editingTask.id, taskData);
+      res = await updateTask(editingTask.id, taskData);
     } else {
-      addTask(taskData);
+      res = await addTask(taskData);
     }
 
-    handleCloseModal();
+    if (res && !res.success) {
+      setFormError(res.message);
+    } else {
+      handleCloseModal();
+    }
   };
 
-  const handleDelete = (id, taskTitle) => {
+  const handleDelete = async (id, taskTitle) => {
     if (window.confirm(`Are you sure you want to delete task "${taskTitle}"?`)) {
-      deleteTask(id);
+      const res = await deleteTask(id);
+      if (res && !res.success) {
+        alert(res.message);
+      }
     }
   };
 

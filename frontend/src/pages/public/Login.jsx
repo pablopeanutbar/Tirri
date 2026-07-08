@@ -14,7 +14,7 @@ function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
@@ -23,7 +23,7 @@ function Login() {
       return;
     }
 
-    const res = login(email, password, companyId);
+    const res = await login(email, password, companyId);
     if (res.success) {
       if (res.user.role === "hr") {
         navigate("/hr/dashboard");

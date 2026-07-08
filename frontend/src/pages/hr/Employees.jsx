@@ -78,7 +78,7 @@ function HREmployees() {
     setEditingEmployee(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setFormError("");
 
@@ -88,13 +88,17 @@ function HREmployees() {
     }
 
     if (editingEmployee) {
-      updateEmployee(editingEmployee.id, {
+      const res = await updateEmployee(editingEmployee.id, {
         name,
         email,
         designation,
         department,
         status,
       });
+      if (res && !res.success) {
+        setFormError(res.message);
+        return;
+      }
       handleCloseModal();
     } else {
       // Check if email already exists
@@ -107,19 +111,24 @@ function HREmployees() {
       }
 
       // Register employee credentials (generates password)
-      const credResult = registerEmployee(email, user.companyId);
+      const credResult = await registerEmployee(email);
       if (!credResult.success) {
         setFormError(credResult.message);
         return;
       }
 
       // Add employee to data context
-      addEmployee({
+      const profileResult = await addEmployee({
         name,
         email,
         designation,
         department,
       });
+
+      if (!profileResult.success) {
+        setFormError(profileResult.message);
+        return;
+      }
 
       // Show credentials modal
       setNewCredentials({
@@ -145,9 +154,12 @@ function HREmployees() {
     setNewCredentials(null);
   };
 
-  const handleDelete = (id, empName) => {
+  const handleDelete = async (id, empName) => {
     if (window.confirm(`Are you sure you want to delete ${empName}? This will also unassign them from projects and tasks.`)) {
-      deleteEmployee(id);
+      const res = await deleteEmployee(id);
+      if (res && !res.success) {
+        alert(res.message);
+      }
     }
   };
 

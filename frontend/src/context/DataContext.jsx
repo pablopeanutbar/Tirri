@@ -1,11 +1,8 @@
 import { createContext, useState, useEffect } from "react";
-import { INITIAL_EMPLOYEES, INITIAL_PROJECTS, INITIAL_TASKS } from "../data/mockData";
 import { useAuth } from "../hooks";
+import API from "../utils/api";
 
 export const DataContext = createContext(null);
-
-// Demo company ID — matches the seeded HR account in AuthContext
-const DEMO_COMPANY_ID = "TIRRI";
 
 export function DataProvider({ children }) {
   const { user } = useAuth();
@@ -15,7 +12,7 @@ export function DataProvider({ children }) {
 
   const companyId = user?.companyId || "";
 
-  // Load company-scoped data from localStorage
+  // Load company-scoped data from Backend API on mount/user change
   useEffect(() => {
     if (!companyId) {
       setEmployees([]);
@@ -24,142 +21,202 @@ export function DataProvider({ children }) {
       return;
     }
 
-    const empKey = `tp_employees_${companyId}`;
-    const projKey = `tp_projects_${companyId}`;
-    const taskKey = `tp_tasks_${companyId}`;
+    const fetchWorkspaceData = async () => {
+      try {
+        const [empRes, projRes, taskRes] = await Promise.all([
+          API.get("/api/employees"),
+          API.get("/api/projects"),
+          API.get("/api/tasks"),
+        ]);
 
-    const storedEmployees = localStorage.getItem(empKey);
-    const storedProjects = localStorage.getItem(projKey);
-    const storedTasks = localStorage.getItem(taskKey);
-
-    // For the demo company, seed initial data if nothing is stored
-    if (companyId === DEMO_COMPANY_ID) {
-      if (storedEmployees) setEmployees(JSON.parse(storedEmployees));
-      else {
-        setEmployees(INITIAL_EMPLOYEES);
-        localStorage.setItem(empKey, JSON.stringify(INITIAL_EMPLOYEES));
+        if (empRes.data.success) {
+          setEmployees(empRes.data.data);
+        }
+        if (projRes.data.success) {
+          setProjects(projRes.data.data);
+        }
+        if (taskRes.data.success) {
+          setTasks(taskRes.data.data);
+        }
+      } catch (err) {
+        console.error("Failed to load workspace data from API:", err);
       }
+    };
 
-      if (storedProjects) setProjects(JSON.parse(storedProjects));
-      else {
-        setProjects(INITIAL_PROJECTS);
-        localStorage.setItem(projKey, JSON.stringify(INITIAL_PROJECTS));
-      }
-
-      if (storedTasks) setTasks(JSON.parse(storedTasks));
-      else {
-        setTasks(INITIAL_TASKS);
-        localStorage.setItem(taskKey, JSON.stringify(INITIAL_TASKS));
-      }
-    } else {
-      // Non-demo companies start with empty data or load existing
-      setEmployees(storedEmployees ? JSON.parse(storedEmployees) : []);
-      setProjects(storedProjects ? JSON.parse(storedProjects) : []);
-      setTasks(storedTasks ? JSON.parse(storedTasks) : []);
-    }
+    fetchWorkspaceData();
   }, [companyId]);
 
-  // Sync utilities — scoped to current company
-  const saveEmployees = (data) => {
-    setEmployees(data);
-    if (companyId) {
-      localStorage.setItem(`tp_employees_${companyId}`, JSON.stringify(data));
-    }
-  };
-
-  const saveProjects = (data) => {
-    setProjects(data);
-    if (companyId) {
-      localStorage.setItem(`tp_projects_${companyId}`, JSON.stringify(data));
-    }
-  };
-
-  const saveTasks = (data) => {
-    setTasks(data);
-    if (companyId) {
-      localStorage.setItem(`tp_tasks_${companyId}`, JSON.stringify(data));
-    }
-  };
-
   // Employees CRUD
-  const addEmployee = (employee) => {
-    const newEmp = {
-      ...employee,
-      id: `emp-${Date.now()}`,
-      role: "employee",
-      status: "Active",
-      companyId,
-    };
-    saveEmployees([...employees, newEmp]);
+  const addEmployee = async (employee) => {
+    try {
+      const res = await API.post("/api/employees", employee);
+      if (res.data.success) {
+        setEmployees((prev) => [...prev, res.data.data]);
+        return { success: true, data: res.data.data };
+      }
+      return { success: false, message: "Failed to create employee profile." };
+    } catch (err) {
+      console.error("Add employee error:", err);
+      return {
+        success: false,
+        message: err.response?.data?.message || "Failed to add employee profile.",
+      };
+    }
   };
 
-  const updateEmployee = (id, updatedFields) => {
-    const updated = employees.map((emp) =>
-      emp.id === id ? { ...emp, ...updatedFields } : emp
-    );
-    saveEmployees(updated);
+  const updateEmployee = async (id, updatedFields) => {
+    try {
+      const res = await API.put(`/api/employees/${id}`, updatedFields);
+      if (res.data.success) {
+        setEmployees((prev) =>
+          prev.map((emp) => (emp.id === id ? res.data.data : emp))
+        );
+        return { success: true };
+      }
+      return { success: false, message: "Failed to update employee profile." };
+    } catch (err) {
+      console.error("Update employee error:", err);
+      return {
+        success: false,
+        message: err.response?.data?.message || "Failed to update employee profile.",
+      };
+    }
   };
 
-  const deleteEmployee = (id) => {
-    saveEmployees(employees.filter((emp) => emp.id !== id));
-    // Also remove from assigned projects
-    const updatedProjects = projects.map((proj) => ({
-      ...proj,
-      assignedEmployees: proj.assignedEmployees.filter((eId) => eId !== id),
-    }));
-    saveProjects(updatedProjects);
-    // Unassign or delete tasks
-    const updatedTasks = tasks.map((t) =>
-      t.assignedTo === id ? { ...t, assignedTo: "" } : t
-    );
-    saveTasks(updatedTasks);
+  const deleteEmployee = async (id) => {
+    try {
+      const res = await API.delete(`/api/employees/${id}`);
+      if (res.data.success) {
+        setEmployees((prev) => prev.filter((emp) => emp.id !== id));
+        // Reflect backend cascade deletion locally
+        setProjects((prev) =>
+          prev.map((proj) => ({
+            ...proj,
+            assignedEmployees: proj.assignedEmployees.filter((eId) => eId !== id),
+          }))
+        );
+        setTasks((prev) =>
+          prev.map((t) => (t.assignedTo === id ? { ...t, assignedTo: "" } : t))
+        );
+        return { success: true };
+      }
+      return { success: false, message: "Failed to delete employee profile." };
+    } catch (err) {
+      console.error("Delete employee error:", err);
+      return {
+        success: false,
+        message: err.response?.data?.message || "Failed to delete employee profile.",
+      };
+    }
   };
 
   // Projects CRUD
-  const addProject = (project) => {
-    const newProj = {
-      ...project,
-      id: `proj-${Date.now()}`,
-      status: project.status || "Planning",
-      assignedEmployees: project.assignedEmployees || [],
-      companyId,
-    };
-    saveProjects([...projects, newProj]);
+  const addProject = async (project) => {
+    try {
+      const res = await API.post("/api/projects", project);
+      if (res.data.success) {
+        setProjects((prev) => [...prev, res.data.data]);
+        return { success: true, data: res.data.data };
+      }
+      return { success: false, message: "Failed to create project." };
+    } catch (err) {
+      console.error("Add project error:", err);
+      return {
+        success: false,
+        message: err.response?.data?.message || "Failed to create project.",
+      };
+    }
   };
 
-  const updateProject = (id, updatedFields) => {
-    const updated = projects.map((proj) =>
-      proj.id === id ? { ...proj, ...updatedFields } : proj
-    );
-    saveProjects(updated);
+  const updateProject = async (id, updatedFields) => {
+    try {
+      const res = await API.put(`/api/projects/${id}`, updatedFields);
+      if (res.data.success) {
+        setProjects((prev) =>
+          prev.map((proj) => (proj.id === id ? res.data.data : proj))
+        );
+        return { success: true };
+      }
+      return { success: false, message: "Failed to update project." };
+    } catch (err) {
+      console.error("Update project error:", err);
+      return {
+        success: false,
+        message: err.response?.data?.message || "Failed to update project.",
+      };
+    }
   };
 
-  const deleteProject = (id) => {
-    saveProjects(projects.filter((proj) => proj.id !== id));
-    // Delete associated tasks
-    saveTasks(tasks.filter((t) => t.projectId !== id));
+  const deleteProject = async (id) => {
+    try {
+      const res = await API.delete(`/api/projects/${id}`);
+      if (res.data.success) {
+        setProjects((prev) => prev.filter((proj) => proj.id !== id));
+        setTasks((prev) => prev.filter((t) => t.projectId !== id));
+        return { success: true };
+      }
+      return { success: false, message: "Failed to delete project." };
+    } catch (err) {
+      console.error("Delete project error:", err);
+      return {
+        success: false,
+        message: err.response?.data?.message || "Failed to delete project.",
+      };
+    }
   };
 
   // Tasks CRUD
-  const addTask = (task) => {
-    const newTask = {
-      ...task,
-      id: `task-${Date.now()}`,
-      status: task.status || "Pending",
-      companyId,
-    };
-    saveTasks([...tasks, newTask]);
+  const addTask = async (task) => {
+    try {
+      const res = await API.post("/api/tasks", task);
+      if (res.data.success) {
+        setTasks((prev) => [...prev, res.data.data]);
+        return { success: true, data: res.data.data };
+      }
+      return { success: false, message: "Failed to create task." };
+    } catch (err) {
+      console.error("Add task error:", err);
+      return {
+        success: false,
+        message: err.response?.data?.message || "Failed to create task.",
+      };
+    }
   };
 
-  const updateTask = (id, updatedFields) => {
-    const updated = tasks.map((task) =>
-      task.id === id ? { ...task, ...updatedFields } : task
-    );
-    saveTasks(updated);
+  const updateTask = async (id, updatedFields) => {
+    try {
+      const res = await API.put(`/api/tasks/${id}`, updatedFields);
+      if (res.data.success) {
+        setTasks((prev) =>
+          prev.map((task) => (task.id === id ? res.data.data : task))
+        );
+        return { success: true };
+      }
+      return { success: false, message: "Failed to update task." };
+    } catch (err) {
+      console.error("Update task error:", err);
+      return {
+        success: false,
+        message: err.response?.data?.message || "Failed to update task.",
+      };
+    }
   };
 
-  const deleteTask = (id) => {
-    saveTasks(tasks.filter((task) => task.id !== id));
+  const deleteTask = async (id) => {
+    try {
+      const res = await API.delete(`/api/tasks/${id}`);
+      if (res.data.success) {
+        setTasks((prev) => prev.filter((task) => task.id !== id));
+        return { success: true };
+      }
+      return { success: false, message: "Failed to delete task." };
+    } catch (err) {
+      console.error("Delete task error:", err);
+      return {
+        success: false,
+        message: err.response?.data?.message || "Failed to delete task.",
+      };
+    }
   };
 
   return (
