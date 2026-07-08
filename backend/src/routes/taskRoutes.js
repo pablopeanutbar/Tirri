@@ -5,7 +5,7 @@ import {
   updateTask,
   deleteTask,
 } from "../controllers/taskController.js";
-import { protect, hrOnly } from "../middleware/authMiddleware.js";
+import { protect, hrOnly } from "../middleware/authmiddleware.js";
 
 const router = Router();
 
