@@ -95,8 +95,8 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35 }}
           >
-            
-Organize projects, assign work, monitor deadlines, and collaborate in one clean workspace designed for HRs, managers, and modern teams.
+
+            Organize projects, assign work, monitor deadlines, and collaborate in one clean workspace designed for HRs, managers, and modern teams.
           </motion.p>
 
           {/* CTA Buttons */}
